@@ -78,9 +78,11 @@ user reviews.
   them, how well your team already answers them, pick-order priority) ×
   `role_relevance` multiplier from `weights.json`'s role-relevance table.
   Normalized across the enemy team → "biggest threat to you, in this role."
-- **Role fit**: STRATZ position win rate/pick rate for the candidate at role
-  `R`. Near-zero pickrate at `R` → **excluded from candidates entirely**, not
-  just penalized.
+- **Role fit**: STRATZ position **win rate** for the candidate at role `R`
+  (win rate only -- pick rate was part of the score until 2026-11, when it
+  turned out to be ~80% of role_fit's variance, i.e. a popularity ranking).
+  Pick rate below `role_fit_pickrate_floor` at `R` → **excluded from
+  candidates entirely**, not just penalized.
 - **Final score**: weighted sum of counter/synergy/role-fit/baseline, minus
   how hard the candidate gets countered by the enemy team, plus a small
   optional personal-affinity bonus if `data/player_hero_stats.json` exists

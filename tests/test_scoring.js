@@ -254,11 +254,30 @@ assert.strictEqual(Scoring.getHeroBaseline(bracketHeroBaseline, bracketHeroBasel
 const bracketRoleStats = {
   X: { "1": { winrate: 0.55, pickrate: 0.2, byBracket: { divine_immortal: { winrate: 0.4, pickrate: 0.01 } } } },
 };
-assert.strictEqual(Scoring.roleFit("X", "1", bracketRoleStats, 0.001, 0.2, undefined), Scoring.roleFit("X", "1", bracketRoleStats, 0.001, 0.2, "all"), "bracket omitted and bracket 'all' must agree");
-assert.strictEqual(Scoring.roleFit("X", "1", bracketRoleStats, 0.001, 0.2, "all"), Scoring.roleFit("X", "1", bracketRoleStats, 0.001, 0.2), "'all' must reproduce the pre-bracket-toggle (no 6th arg) result exactly");
-assert.strictEqual(Scoring.roleFit("X", "1", bracketRoleStats, 0.001, 0.2, "pro"), Scoring.roleFit("X", "1", bracketRoleStats, 0.001, 0.2, "all"), "'pro' has no role-stats source -- falls back to 'All', per spec (Pro view is hero_baseline-only)");
-assert.notStrictEqual(Scoring.roleFit("X", "1", bracketRoleStats, 0.001, 0.2, "divine_immortal"), Scoring.roleFit("X", "1", bracketRoleStats, 0.001, 0.2, "all"), "a real bracket with its own data should score differently than All");
-assert.strictEqual(Scoring.roleFit("X", "1", bracketRoleStats, 0.001, 0.2, "herald_guardian"), null, "no byBracket entry for this bracket -- excluded, same treatment as near-zero pickrate (not a silent fallback to All)");
+assert.strictEqual(Scoring.roleFit("X", "1", bracketRoleStats, 0.001, undefined), Scoring.roleFit("X", "1", bracketRoleStats, 0.001, "all"), "bracket omitted and bracket 'all' must agree");
+assert.strictEqual(Scoring.roleFit("X", "1", bracketRoleStats, 0.001, "all"), Scoring.roleFit("X", "1", bracketRoleStats, 0.001), "'all' must reproduce the pre-bracket-toggle (no bracket arg) result exactly");
+assert.strictEqual(Scoring.roleFit("X", "1", bracketRoleStats, 0.001, "pro"), Scoring.roleFit("X", "1", bracketRoleStats, 0.001, "all"), "'pro' has no role-stats source -- falls back to 'All', per spec (Pro view is hero_baseline-only)");
+assert.notStrictEqual(Scoring.roleFit("X", "1", bracketRoleStats, 0.001, "divine_immortal"), Scoring.roleFit("X", "1", bracketRoleStats, 0.001, "all"), "a real bracket with its own data should score differently than All");
+assert.strictEqual(Scoring.roleFit("X", "1", bracketRoleStats, 0.001, "herald_guardian"), null, "no byBracket entry for this bracket -- excluded, same treatment as near-zero pickrate (not a silent fallback to All)");
+
+// --- role_fit is win rate ONLY; pick rate is just the exclusion floor.
+// Found 2026-11: the old 0.7*winrate + 0.3*(pickrate/max) form made pick rate
+// 80.6% of role_fit's variance at pos 2 and 103% of Sniper's +0.187
+// contribution (its win rate was slightly negative), so role_fit was mostly a
+// popularity ranking that could outvote a confirmed-negative matchup.
+const sameWinDiffPick = {
+  Common: { "1": { winrate: 0.52, pickrate: 0.20 } },
+  Niche: { "1": { winrate: 0.52, pickrate: 0.02 } },
+  Rare: { "1": { winrate: 0.60, pickrate: 0.005 } },
+};
+assert.strictEqual(
+  Scoring.roleFit("Common", "1", sameWinDiffPick, 0.01),
+  Scoring.roleFit("Niche", "1", sameWinDiffPick, 0.01),
+  "two heroes with the same win rate must score identically however often they're picked -- pick rate may not move the score"
+);
+assert.ok(Math.abs(Scoring.roleFit("Common", "1", sameWinDiffPick, 0.01) - 0.04) < 1e-12, "role_fit = (winrate - 0.5) * 2");
+assert.strictEqual(Scoring.roleFit("Rare", "1", sameWinDiffPick, 0.01), null, "below the pick-rate floor -> excluded outright, even with the best win rate");
+assert.ok(Math.abs(Scoring.roleFit("Rare", "1", sameWinDiffPick, 0.001) - 0.2) < 1e-12, "lower the floor and the same hero is back in, scored purely on its 60% win rate");
 
 // --- buildEffectiveMatchupMatrix: STRATZ primary, OpenDota per-pair fallback.
 const odMatrix = {

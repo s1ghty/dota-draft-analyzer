@@ -160,7 +160,8 @@ Normalize all `threat(ei, R)` to sum to 1 across their team → that's
 For candidate hero `C` in role `R`, pulled straight from STRATZ position data:
 
 ```
-role_fit(C, R) = normalized(role_stats[C][R].winrate, role_stats[C][R].pickrate)
+role_fit(C, R) = (role_stats[C][R].winrate - 0.5) * 2        # win rate only
+excluded if role_stats[C][R].pickrate < role_fit_pickrate_floor  # pick rate is a filter, not a score term
 ```
 
 This keeps the tool from recommending a hero that counters everything on

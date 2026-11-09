@@ -576,7 +576,7 @@ function candidateBreakdownHtml(c) {
   const componentRows = [
     ["Counter", `${c.counterScore >= 0 ? "+" : ""}${Math.round(c.counterScore * 100)}%`, w.counter_score],
     ["Synergy", `${Math.round(c.synergyScore * 100)}%`, w.synergy_score],
-    ["Role fit", c.roleFit.toFixed(2), w.role_fit],
+    ["Win rate at this role", `${((c.roleFit / 2 + 0.5) * 100).toFixed(1)}%`, w.role_fit],
     [baselineLabel, `${Math.round(c.heroBaseline * 100)}%`, w.hero_baseline],
     ["Countered by enemy", `${c.counteredByEnemy >= 0 ? "+" : ""}${Math.round(c.counteredByEnemy * 100)}%`, -w.countered_by_enemy_penalty],
     ["You play this hero", `${Math.round(c.playerAffinity * 100)}%`, w.player_affinity || 0],

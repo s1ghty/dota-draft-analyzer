@@ -206,30 +206,29 @@ function computeThreatWeights(ctx, heroThreatProfiles, weights) {
 
 // §3.4. Returns null when the hero is filtered out for near-zero pickrate at
 // this role -- caller must exclude these from the candidate list entirely.
+// Pick rate is ONLY that exclusion filter, never part of the score: it used to
+// be 0.3 * (pickrate / max pickrate at the role), and measured 2026-11 at
+// pos 2 that term was 80.6% of role_fit's variance (win rate 19.4%, the two
+// uncorrelated) and 103% of Sniper's +0.187 role_fit contribution -- role_fit
+// was mostly a popularity ranking, not a "how well does this hero do here"
+// signal, and it outvoted a confirmed-negative matchup. What's left is the
+// hero's win rate at the role, mapped to -1..1 as (wr - 0.5) * 2.
 // bracket "all"/falsy/"pro" -> the base (unfiltered) winrate/pickrate,
 // unchanged -- "pro" has no per-position role-stats source (Pro is
 // hero_baseline-only, see getHeroBaseline), so it falls back to "All" here
 // rather than silently reading nothing. Any bracket group reads
 // base.byBracket[bracket]; missing data there (not enough recent games at
 // that hero+position+bracket to have a row at all) is treated the same as
-// §3.4's existing near-zero-pickrate exclusion -- not enough signal to
-// trust a role-fit claim, not "fall back and pretend we know."
-function roleFit(candidateId, role, roleStatsMap, pickrateFloor, maxPickrateAtRole, bracket) {
+// the near-zero-pickrate exclusion -- not enough signal to trust a role-fit
+// claim, not "fall back and pretend we know."
+function roleFit(candidateId, role, roleStatsMap, pickrateFloor, bracket) {
   const base = roleStatsMap[candidateId] && roleStatsMap[candidateId][role];
   if (!base) return null;
   const stats = (bracket && bracket !== "all" && bracket !== "pro")
     ? (base.byBracket && base.byBracket[bracket]) || null
     : base;
   if (!stats || stats.pickrate < pickrateFloor) return null;
-
-  const winrateComponent = Math.max(-1, Math.min(1, (stats.winrate - 0.5) * 2));
-  const pickrateComponent = maxPickrateAtRole > 0
-    ? Math.max(0, Math.min(1, stats.pickrate / maxPickrateAtRole))
-    : 0;
-  // ponytail: 0.7/0.3 split is a reasonable-looking default, not derived --
-  // spec only says "normalized(winrate, pickrate)" without a formula. Tune
-  // once real STRATZ data shows this over/under-valuing pick rate.
-  return 0.7 * winrateComponent + 0.3 * pickrateComponent;
+  return Math.max(-1, Math.min(1, (stats.winrate - 0.5) * 2));
 }
 
 // Personal hero-affinity bonus (optional, single-user feature -- see
@@ -385,7 +384,6 @@ function scoreCandidate(candidateId, ctx, threatWeights, data) {
     ctx.role,
     data.heroRoleStats,
     data.weights.role_fit_pickrate_floor,
-    ctx.maxPickrateAtRole,
     ctx.bracket
   );
   if (roleFitVal === null) return null; // excluded, not just penalized (§3.4)
@@ -509,18 +507,6 @@ function rankCandidates(ctx, data) {
   };
   const threat = computeThreatWeights(threatCtx, heroThreatProfiles, data.weights);
 
-  // bracket-aware: a bracket's pickrate values live on a different scale
-  // than "All" (e.g. Divine/Immortal has far fewer total games than All),
-  // so the max has to come from the same bracket roleFit's pickrateComponent
-  // will actually compare against, not from "All"'s scale.
-  const useBracket = ctx.bracket && ctx.bracket !== "all" && ctx.bracket !== "pro";
-  const maxPickrateAtRole = allHeroIds.reduce((max, hid) => {
-    const base = data.heroRoleStats[hid] && data.heroRoleStats[hid][ctx.role];
-    if (!base) return max;
-    const stats = useBracket ? (base.byBracket && base.byBracket[ctx.bracket]) : base;
-    return stats ? Math.max(max, stats.pickrate) : max;
-  }, 0);
-
   // Same distribution-fit idea for the other two components that have a real,
   // trustworthy distribution (see computeSpreadScale). baseline: spread of
   // the active bracket's per-hero win rates. roleFit: spread across every
@@ -538,7 +524,7 @@ function rankCandidates(ctx, data) {
   ).scale;
   const roleFitValues = [];
   for (const hid of allHeroIds) {
-    const v = roleFit(hid, ctx.role, data.heroRoleStats, data.weights.role_fit_pickrate_floor, maxPickrateAtRole, ctx.bracket);
+    const v = roleFit(hid, ctx.role, data.heroRoleStats, data.weights.role_fit_pickrate_floor, ctx.bracket);
     if (v !== null) roleFitValues.push(v);
   }
   const roleFitSpread = computeSpreadScale(roleFitValues, 1.0);
@@ -547,7 +533,7 @@ function rankCandidates(ctx, data) {
   const scored = [];
   for (const hid of allHeroIds) {
     if (excluded.has(hid)) continue;
-    const result = scoreCandidate(hid, { ...ctx, maxPickrateAtRole, scales }, threat.normalized, effectiveData);
+    const result = scoreCandidate(hid, { ...ctx, scales }, threat.normalized, effectiveData);
     if (result) scored.push(result);
   }
 
