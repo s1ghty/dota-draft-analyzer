@@ -293,13 +293,79 @@ function normalizeFromNeutral(value, neutral) {
   return Math.max(-1, Math.min(1, (value - neutral) * 2));
 }
 
-function finalScore(parts, weights) {
+// counter_score/counteredByEnemy both live in the same domain as raw
+// matchup_matrix deltas, so they get normalized by a scale fit to THAT
+// matrix's own spread, not the fixed *2 borrowed from roleFit's winrate
+// term above (which was never actually calibrated to how wide real
+// matchup deltas run -- found 2026-11: even OpenDota's own p95 |delta|
+// only mapped to ~0.18 on the -1..1 scale under the old fixed *2, meaning
+// counter_score could barely ever approach its configured weight). Scale
+// so 2 standard deviations of |delta| across the active matrix reaches
+// 1.0 -- a conventional "this covers most of the real spread" band,
+// recomputed from whichever matrix (bracket + source) is actually in use
+// so it can't go stale the way a baked-in constant would across a data
+// swap or a bracket switch. Falls back to the original 2.0 for a
+// degenerate/empty matrix (e.g. in tests) rather than dividing by zero.
+function computeMatchupDeltaScale(matrix) {
+  if (!matrix) return 2.0;
+  let sum = 0;
+  let sumSq = 0;
+  let n = 0;
+  const seen = new Set();
+  for (const a of Object.keys(matrix)) {
+    for (const b of Object.keys(matrix[a])) {
+      const key = a < b ? `${a}|${b}` : `${b}|${a}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const d = getMatchup(matrix, a, b);
+      sum += d;
+      sumSq += d * d;
+      n++;
+    }
+  }
+  if (n === 0) return 2.0;
+  const mean = sum / n;
+  const variance = sumSq / n - mean * mean;
+  const std = Math.sqrt(Math.max(0, variance));
+  return std > 0 ? 1 / (2 * std) : 2.0;
+}
+
+// Mean + 1/(2*std) scale of an arbitrary list of component values -- the
+// same "2 standard deviations reaches 1.0" rule computeMatchupDeltaScale
+// applies to matchup deltas, for the components that aren't deltas. Without
+// it the weights in weights.json don't mean what they say: measured
+// 2026-11 across 4 real drafts, once counter_score was fit to its own
+// distribution it carried ~74% of ranking variance against a nominal 35%
+// weight (counter + penalty ~94% against 45%), while role_fit (normalized
+// std ~0.06-0.09) and hero_baseline (~0.04-0.06) -- both left on borrowed
+// fixed scales -- carried 3-5% and ~2.5% against nominal 20% / 10%.
+function computeSpreadScale(values, fallbackScale) {
+  const n = values.length;
+  if (n < 2) return { center: 0, scale: fallbackScale };
+  const center = values.reduce((s, x) => s + x, 0) / n;
+  const variance = values.reduce((s, x) => s + (x - center) ** 2, 0) / n;
+  const std = Math.sqrt(variance);
+  return { center, scale: std > 1e-9 ? 1 / (2 * std) : fallbackScale };
+}
+
+// scales = { matchup, baseline, roleFit: {center, scale} }, all computed once
+// per rankCandidates() pass from the distributions actually in play.
+// Anything missing falls back to the original fixed behavior, so direct
+// callers (tests, one-off scripts) that don't pass scales keep old results.
+// Synergy deliberately stays on the original fixed *2 -- see the note in
+// rankCandidates().
+function finalScore(parts, weights, scales) {
   const w = weights.final_score;
-  const counterNorm = normalizeFromNeutral(parts.counterScore, 0);
+  const s = scales || {};
+  const matchupScale = s.matchup || 2.0;
+  const baselineScale = s.baseline || 2.0;
+  const rf = s.roleFit || { center: 0, scale: 1 };
+  const clamp = (x) => Math.max(-1, Math.min(1, x));
+  const counterNorm = clamp(parts.counterScore * matchupScale);
   const synergyNorm = normalizeFromNeutral(parts.synergyScore, 0.5);
-  const roleFitNorm = Math.max(-1, Math.min(1, parts.roleFit)); // already -1..1-shaped
-  const baselineNorm = normalizeFromNeutral(parts.heroBaseline, 0.5);
-  const counteredByNorm = normalizeFromNeutral(parts.counteredByEnemy, 0);
+  const roleFitNorm = clamp((parts.roleFit - rf.center) * rf.scale);
+  const baselineNorm = clamp((parts.heroBaseline - 0.5) * baselineScale);
+  const counteredByNorm = clamp(parts.counteredByEnemy * matchupScale);
   const playerAffinityVal = parts.playerAffinity || 0; // already 0..1-shaped
   return (
     w.counter_score * counterNorm +
@@ -351,7 +417,8 @@ function scoreCandidate(candidateId, ctx, threatWeights, data) {
       counteredByEnemy: counteredByEnemyVal,
       playerAffinity: playerAffinityVal,
     },
-    data.weights
+    data.weights,
+    ctx.scales
   );
 
   // for the UI's one-line reason ("+14% vs their Storm Spirit, strong synergy
@@ -428,6 +495,10 @@ function rankCandidates(ctx, data) {
     data.weights.matchup_source
   );
   const effectiveData = { ...data, matchupMatrix: effectiveMatchup };
+  // computed once from the active matrix, not a fixed constant -- see
+  // computeMatchupDeltaScale's comment. Threaded through ctx so every
+  // candidate's finalScore() call in this pass uses the same scale.
+  const matchupScale = computeMatchupDeltaScale(effectiveMatchup);
 
   const threatCtx = {
     ...ctx,
@@ -450,15 +521,38 @@ function rankCandidates(ctx, data) {
     return stats ? Math.max(max, stats.pickrate) : max;
   }, 0);
 
+  // Same distribution-fit idea for the other two components that have a real,
+  // trustworthy distribution (see computeSpreadScale). baseline: spread of
+  // the active bracket's per-hero win rates. roleFit: spread across every
+  // hero that clears the pickrate floor at this role (draft-independent, so
+  // picking/banning someone doesn't shift everyone else's scale).
+  // Synergy is deliberately NOT rescaled yet: the synergy matrix is still
+  // OpenDota's, median ~3 games/pair shrunk toward 0.5, so its measured
+  // spread is mostly noise -- fitting 1/(2*std) to it would amplify that
+  // noise up to the full 0.25 weight. It stays on the fixed *2 (near-zero
+  // influence) until the matrix is replaced with STRATZ's real with-teammate
+  // data; revisit the scale then.
+  const baselineScale = computeSpreadScale(
+    allHeroIds.map((hid) => getHeroBaseline(data.heroBaseline, data.heroBaselineBrackets, hid, ctx.bracket)),
+    2.0
+  ).scale;
+  const roleFitValues = [];
+  for (const hid of allHeroIds) {
+    const v = roleFit(hid, ctx.role, data.heroRoleStats, data.weights.role_fit_pickrate_floor, maxPickrateAtRole, ctx.bracket);
+    if (v !== null) roleFitValues.push(v);
+  }
+  const roleFitSpread = computeSpreadScale(roleFitValues, 1.0);
+  const scales = { matchup: matchupScale, baseline: baselineScale, roleFit: roleFitSpread };
+
   const scored = [];
   for (const hid of allHeroIds) {
     if (excluded.has(hid)) continue;
-    const result = scoreCandidate(hid, { ...ctx, maxPickrateAtRole }, threat.normalized, effectiveData);
+    const result = scoreCandidate(hid, { ...ctx, maxPickrateAtRole, scales }, threat.normalized, effectiveData);
     if (result) scored.push(result);
   }
 
   scored.sort((a, b) => b.finalScore - a.finalScore);
-  return { candidates: scored, threat };
+  return { candidates: scored, threat, scales };
 }
 
 // §4: hero tags -> item rules, deduped, ordered by budget tier for the role
@@ -503,6 +597,8 @@ const api = {
   heroHasCategory,
   teamComposition,
   normalizeFromNeutral,
+  computeMatchupDeltaScale,
+  computeSpreadScale,
   finalScore,
   scoreCandidate,
   rankCandidates,

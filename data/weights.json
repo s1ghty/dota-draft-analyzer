@@ -23,7 +23,7 @@
     "pusher":           {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "5": 1.0}
   },
   "role_fit_pickrate_floor": 0.01,
-  "kit_counter_bonus": 0.05,
+  "kit_counter_bonus": 0.015,
   "player_affinity_games_floor": 20,
   "player_affinity_games_cap": 100,
   "matchup_source": "stratz",

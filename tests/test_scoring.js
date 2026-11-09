@@ -285,4 +285,94 @@ assert.strictEqual(Scoring.getMatchup(effOpenDotaSource, "A", "B"), 0.10, "match
 const effNoStratzLoaded = Scoring.buildEffectiveMatchupMatrix(odMatrix, null, 20, "stratz");
 assert.strictEqual(Scoring.getMatchup(effNoStratzLoaded, "A", "B"), 0.10, "no STRATZ matrix loaded yet (e.g. still fetching) -- falls back to OpenDota wholesale, not a crash");
 
+// --- computeMatchupDeltaScale: distribution-aware normalization, not a
+// fixed constant -- found 2026-11 that the old fixed *2 scale badly
+// under-powered counter_score (even OpenDota's own p95 |delta| only mapped
+// to ~0.18 on the -1..1 scale), and that under-powering got worse once
+// STRATZ's much tighter delta distribution became the primary source.
+assert.strictEqual(Scoring.computeMatchupDeltaScale(null), 2.0, "no matrix at all (e.g. a test fixture) -- falls back to the original fixed scale, not a crash");
+assert.strictEqual(Scoring.computeMatchupDeltaScale({}), 2.0, "empty matrix -- same safe fallback");
+// synthetic matrix with a known, exact std: deltas of -0.1, -0.1, 0.1, 0.1
+// (mean 0, population std = 0.1) across 2 pairs -- scale should be 1/(2*0.1) = 5
+const knownStdMatrix = {
+  A: { B: { delta: 0.1, games: 100 }, C: { delta: -0.1, games: 100 } },
+  B: { A: { delta: -0.1, games: 100 } },
+  C: { A: { delta: 0.1, games: 100 } },
+};
+assert.ok(Math.abs(Scoring.computeMatchupDeltaScale(knownStdMatrix) - 5.0) < 1e-6, "scale should be 1/(2*std) for a matrix with a known, hand-computed std");
+
+// finalScore must actually use the passed-in matchupScale, not silently
+// fall back to the old fixed 2.0, when one is provided.
+const baseParts = { counterScore: 0.03, synergyScore: 0.5, roleFit: 0, heroBaseline: 0.5, counteredByEnemy: 0, playerAffinity: 0 };
+const scoreAtOldScale = Scoring.finalScore(baseParts, weights); // no 3rd arg -> old fixed 2.0
+const scoreAtNewScale = Scoring.finalScore(baseParts, weights, { matchup: 14.56 }); // STRATZ-scale ballpark
+assert.ok(scoreAtNewScale > scoreAtOldScale, "the same 0.03 counter_score edge must score higher under a bigger (distribution-fit) scale -- confirms matchupScale actually changes the outcome, not just accepted and ignored");
+
+// Puck-vs-Sniper regression, re-run under the NEW distribution-aware scale
+// specifically (not just the old fallback 2.0 the original 2026-08-26 test
+// used) -- same shape as that original case: a much stronger counter edge
+// into the same enemy should still win once normalized, at ANY reasonable
+// scale, not just the one it happened to be tuned against.
+const sniperCounterHeavyNewScale = Scoring.finalScore(
+  { counterScore: 0.01, synergyScore: 0.5, roleFit: 0.1935, heroBaseline: 0.5034, counteredByEnemy: -0.01 },
+  weights,
+  { matchup: 14.56 }
+);
+const puckCounterHeavyNewScale = Scoring.finalScore(
+  { counterScore: 0.04, synergyScore: 0.5, roleFit: 0.025, heroBaseline: 0.4614, counteredByEnemy: -0.04 },
+  weights,
+  { matchup: 14.56 }
+);
+assert.ok(puckCounterHeavyNewScale > sniperCounterHeavyNewScale, "a much stronger counter into the same enemy should still win under the new distribution-aware scale, same spirit as the original 2026-08-26 regression");
+
+// --- computeSpreadScale / finalScore scales: role_fit and hero_baseline get the
+// same "2 std reaches 1.0" fit as the matchup deltas, so weights.json's
+// weights mean what they say (measured 2026-11: with only counter_score fit
+// to its distribution it carried ~74% of ranking variance vs a nominal 35%,
+// role_fit ~4% vs 20%, baseline ~2.5% vs 10%).
+const spread = Scoring.computeSpreadScale([0.1, 0.3, 0.5, 0.7, 0.9], 99); // mean 0.5, population std sqrt(0.08)
+assert.ok(Math.abs(spread.center - 0.5) < 1e-9, "center is the mean of the values");
+assert.ok(Math.abs(spread.scale - 1 / (2 * Math.sqrt(0.08))) < 1e-9, "scale is 1/(2*std)");
+assert.strictEqual(Scoring.computeSpreadScale([0.4], 7).scale, 7, "fewer than 2 values -> the fallback scale, not NaN");
+assert.strictEqual(Scoring.computeSpreadScale([0.4, 0.4, 0.4], 7).scale, 7, "zero spread -> the fallback scale, not Infinity");
+
+const quietParts = { counterScore: 0, synergyScore: 0.5, roleFit: 0.2, heroBaseline: 0.53, counteredByEnemy: 0, playerAffinity: 0 };
+const oldBehavior = Scoring.finalScore(quietParts, weights); // no scales -> original fixed behavior
+const fitted = Scoring.finalScore(quietParts, weights, { matchup: 14, baseline: 22, roleFit: { center: 0.1, scale: 5 } });
+// old: role_fit 0.20*0.2 + baseline 0.10*clamp(0.03*2) = 0.04 + 0.006
+assert.ok(Math.abs(oldBehavior - (0.2 * 0.2 + 0.1 * 0.06)) < 1e-9, "no scales passed -> exactly the original fixed-scale result");
+// fitted: role_fit 0.20*clamp((0.2-0.1)*5)=0.10 + baseline 0.10*clamp(0.03*22)=0.066
+assert.ok(Math.abs(fitted - (0.2 * 0.5 + 0.1 * 0.66)) < 1e-9, "role_fit/baseline scales are applied (center subtracted, then scaled)");
+// baseline is clamped like every other component
+assert.strictEqual(
+  Scoring.finalScore({ ...quietParts, roleFit: 0, heroBaseline: 0.9 }, weights, { baseline: 22 }),
+  0.1 * 1 + 0.2 * 0,
+  "an extreme baseline saturates at +-1 instead of running away"
+);
+
+// end to end: rankCandidates reports the scales it used, and every one is finite and positive
+const scalesFixtureData = {
+  heroes: { T1: { tags: [], threat_profile: [] }, C1: { tags: [], threat_profile: [] }, C2: { tags: [], threat_profile: [] }, C3: { tags: [], threat_profile: [] }, E1: { tags: [], threat_profile: [] } },
+  matchupMatrix: { C1: { E1: 0.02 }, C2: { E1: -0.02 }, C3: { E1: 0.0 } },
+  synergyMatrix: {},
+  heroBaseline: { T1: 0.5, C1: 0.52, C2: 0.48, C3: 0.5, E1: 0.5 },
+  heroRoleStats: {
+    C1: { "1": { winrate: 0.52, pickrate: 0.2 } }, C2: { "1": { winrate: 0.48, pickrate: 0.1 } }, C3: { "1": { winrate: 0.5, pickrate: 0.05 } },
+  },
+  weights,
+};
+const scaled = Scoring.rankCandidates({ role: "1", yourTeamIds: [], enemyTeamIds: ["E1"], bannedIds: [], pickOrderIndexByHero: {} }, scalesFixtureData);
+assert.ok(scaled.scales.matchup > 0 && Number.isFinite(scaled.scales.matchup), "matchup scale is finite and positive");
+assert.ok(scaled.scales.baseline > 0 && Number.isFinite(scaled.scales.baseline), "baseline scale is finite and positive");
+assert.ok(scaled.scales.roleFit.scale > 0 && Number.isFinite(scaled.scales.roleFit.scale), "role_fit scale is finite and positive");
+
+// --- kit_counter_bonus must still only nudge, not override, a confidently
+// negative real signal -- re-verified against the full curated
+// hero_specific_counters.json set under the new STRATZ-calibrated scale
+// (found 2026-11: the old bonus of 0.05 had become ~1.46 standard
+// deviations of the new, tighter STRATZ distribution, and was flipping 82
+// of 1187 curated counters_enemy pairs' sign outright, including the exact
+// Puck-vs-Sniper case -- a real negative matchup getting erased, not nudged).
+assert.ok(weights.kit_counter_bonus < 0.03, "kit_counter_bonus must stay well under the ~0.034 std-dev threshold where it starts overriding real confidently-negative matchups (see git log for the full 1187-pair check)");
+
 console.log("all scoring tests passed");
