@@ -159,6 +159,37 @@ def get_current_patch():
     return current
 
 
+# OpenDota's /constants/patch (get_current_patch above) only lists *major*
+# patches (7.40, 7.41, ...) -- confirmed live 2026-11 that it has no entry
+# for minor revisions like "7.41f", while STRATZ's own gameVersions does
+# track those. Using get_current_patch() as the window boundary for a
+# patch-scoped data pull is wrong once a minor has shipped: found live that
+# 7.41 had gone through SIX silent minor revisions (7.41a..7.41f, the
+# latest 53 days old) that OpenDota's list never surfaced, so a "since
+# patch 7.41" window was actually mixing in ~175 days of now-outdated
+# pre-7.41f balance data alongside current data. Used specifically for the
+# STRATZ matchup pull's window (_patch_week_timestamps) -- NOT swapped in
+# for get_current_patch()'s other callers (build_hero_baseline only needs
+# patch *age in days* for a coarse 7-day-bucket blend, where a few weeks'
+# difference doesn't change the outcome; build_role_stats already detects
+# its own current version directly from STRATZ's returned gameVersionId
+# data, so it was never affected by this at all).
+def get_latest_stratz_patch(headers):
+    query = "query { constants { gameVersions { id name asOfDateTime } } }"
+    body = json.dumps({"query": query}).encode()
+    result = fetch_json(STRATZ_URL, headers={**headers, "User-Agent": "STRATZ_API"}, data=body, timeout=30)
+    if "errors" in result:
+        raise RuntimeError(result["errors"])
+    versions = result["data"]["constants"]["gameVersions"]
+    now = time.time()
+    current = None
+    for v in versions:
+        ts = v["asOfDateTime"]
+        if ts <= now and (current is None or ts > current["date"]):
+            current = {"id": v["id"], "name": v["name"], "date": ts}
+    return current
+
+
 # Shrinks a "since" estimate toward a "broad/fallback" estimate by sample
 # size, same shape as SHRINKAGE_K: weight rises toward 1 as since_games grows
 # past k, so a thin since-patch sample doesn't swing the number on noise, but
@@ -344,13 +375,21 @@ def build_matchup_matrix(hero_ids, delay=0.6):
 # matchup_source / matchup_stratz_games_floor), not deleted outright, given
 # that genuine uncertainty.
 #
-# week:null was tested and rejected: it does NOT reproduce "the current
-# week" as STRATZ's own schema docs claim (confirmed live -- null returned
-# ~83k games for a test hero's matchups at Divine/Immortal, while every
-# explicit single-week timestamp tested, including the literal current week,
-# returned 103k-231k -- a genuine doc/behavior mismatch, not a timezone
-# artifact, see the 7-offset test in git history/session notes). Every week
-# here is an explicit Monday-aligned epoch timestamp instead.
+# STRATZ's `week` argument is a bucket of UNIX-EPOCH weeks -- Thursday 00:00
+# UTC through Wednesday 23:59 UTC (floor(ts / 604800) * 604800) -- not
+# Monday-aligned calendar weeks (confirmed live 2026-11 by sweeping a
+# timestamp in 6h steps across a week boundary: the result only changes at
+# Thursday 00:00). An earlier version of this pull assumed Monday weeks, and
+# on that wrong basis wrote "week:null doesn't match the current week, a doc
+# mismatch" here -- that was wrong: week:null is exactly the current
+# (in-progress) epoch-week bucket, as STRATZ's docs say (verified: null and
+# the explicit current-bucket timestamp both returned 135,225). The real
+# consequences of the Monday assumption were that (a) the first bucket
+# included 5 pre-release days of the patch window (Thu-Mon before a
+# Tuesday release), and (b) the newest, in-progress bucket was never pulled.
+# Every bucket here is queried by its true epoch-week start, and buckets that
+# begin before the patch release are dropped (the release day's own bucket
+# is mixed pre/post-release and can't be split).
 MATCHUP_STRATZ_SHRINKAGE_K = 10  # see weights.json comment-equivalent: at
 # these sample sizes (hundreds to millions of games/pair) shrinkage barely
 # moves the number either way -- K=10 (vs the OpenDota-tuned K=30) mainly
@@ -367,22 +406,27 @@ MATCHUP_STRATZ_BRACKETS = {
 MATCHUP_STRATZ_BATCH = 25
 
 
-def _patch_week_timestamps(patch):
-    """Monday-aligned epoch timestamps from the current patch's release week
-    through this week, inclusive -- explicit, not week:null (see above)."""
-    patch_start = dt.datetime.fromtimestamp(patch["date"], dt.timezone.utc)
-    patch_monday = (patch_start - dt.timedelta(days=patch_start.weekday())).replace(
-        hour=0, minute=0, second=0, microsecond=0
-    )
-    now = dt.datetime.now(dt.timezone.utc)
-    this_monday = (now - dt.timedelta(days=now.weekday())).replace(
-        hour=0, minute=0, second=0, microsecond=0
-    )
-    weeks = []
-    w = patch_monday
-    while w <= this_monday:
-        weeks.append(int(w.timestamp()))
-        w += dt.timedelta(weeks=1)
+STRATZ_WEEK_SECONDS = 7 * 24 * 3600
+
+
+def _patch_week_timestamps(patch, now=None):
+    """STRATZ epoch-week bucket starts (Thursday 00:00 UTC) from the first
+    bucket that begins on/after the patch release through the current,
+    in-progress bucket -- see the week-bucket note above. Buckets starting
+    before the release are dropped, not weighted: the release day's bucket is
+    a mix of pre- and post-release games and there's no way to split it, so
+    weighting it would still leave the pre-release share in the sample.
+    Falls back to just the current bucket (with a warning) if the patch is
+    so new that no full bucket has started since release."""
+    now = int(time.time()) if now is None else int(now)
+    release = int(patch["date"])
+    cur = (now // STRATZ_WEEK_SECONDS) * STRATZ_WEEK_SECONDS
+    first = -(-release // STRATZ_WEEK_SECONDS) * STRATZ_WEEK_SECONDS  # ceil to a bucket start
+    weeks = list(range(first, cur + 1, STRATZ_WEEK_SECONDS))
+    if not weeks:
+        print("  WARNING: no STRATZ week bucket has started since the patch release -- "
+              "using the current bucket anyway, which includes pre-release games")
+        weeks = [cur]
     return weeks
 
 
@@ -409,21 +453,44 @@ def _fetch_stratz_matchup_week(headers, hero_ids, bracket_enum, week_ts, retries
     raise RuntimeError("exhausted retries on SERVER_BUSY")
 
 
+# Extracted from build_matchup_matrix_stratz() specifically so it's unit-
+# testable without mocking the network calls -- this is the exact code shape
+# that had a real bug (found live, 2026-11): a/b here are string dict keys
+# (JSON round-trips through str(hero_id) during accumulation), so comparing
+# them with `a >= b` is LEXICOGRAPHIC, not numeric -- "6" >= "14" is True as
+# strings (since "6" > "1" character-wise), silently dropping real pairs
+# like Drow Ranger(6) vs Pudge(14) from the "all" matrix entirely. See
+# tests/test_build_data.py's test_sum_matchup_totals_numeric_hero_id_order
+# for the regression test this exact case is locked in as.
+def sum_matchup_totals_across_brackets(totals):
+    all_data = {}
+    for bracket_data in totals.values():
+        for a, row in bracket_data.items():
+            for b, cell in row.items():
+                if int(a) >= int(b):  # int(), not a plain string >= -- see above
+                    continue
+                dst = all_data.setdefault(a, {}).setdefault(b, {"games": 0, "wins_lo": 0})
+                dst["games"] += cell["games"]
+                dst["wins_lo"] += cell["wins_lo"]
+    return all_data
+
+
 def build_matchup_matrix_stratz(api_key, hero_ids):
     """Returns {bracket_key: matrix} for the 4 bracket groups + "all" (summed
     across brackets), matrix shaped like matchup_matrix.json ({a: {b: {delta,
-    games}}}). ~792 requests (33 weeks x 4 brackets x 6 hero-batches at the
-    time this was written, scales with patch age) -- comfortably inside
-    STRATZ's rate limit (8/s, 150/min, 1500/hr, confirmed live via response
-    headers) but takes ~10-12 minutes wall-clock, dominated by request
-    latency, not throttling."""
+    games}}}). Request count is (weeks since the latest STRATZ-tracked patch
+    revision) x 4 brackets x 6 hero-batches -- comfortably inside STRATZ's
+    rate limit (8/s, 150/min, 1500/hr, confirmed live via response headers)
+    regardless, but wall-clock time scales with how long the current patch
+    revision has been out (e.g. ~11 min at 33 weeks/792 requests, ~3 min at
+    8 weeks/192 requests -- dominated by request latency, not throttling)."""
     hero_ids = sorted(int(h) for h in hero_ids)  # normalize to int -- callers pass
     # strings (sorted(heroes, key=int) sorts numerically but returns strings), and
     # the pair-dedup comparison below needs real int comparison, not lexicographic
     # string comparison ("6" >= "14" is True as strings, wrong -- confirmed live,
     # it silently dropped real pairs like Drow Ranger vs Pudge from the "all" matrix).
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
-    patch = get_current_patch()
+    patch = get_latest_stratz_patch(headers)  # not get_current_patch() -- see its comment
     weeks = _patch_week_timestamps(patch)
     print(f"  STRATZ matchup pull: {len(weeks)} weeks (patch {patch['name']} start) x "
           f"{len(MATCHUP_STRATZ_BRACKETS)} brackets x "
@@ -474,17 +541,7 @@ def build_matchup_matrix_stratz(api_key, hero_ids):
         return matrix
 
     matrices = {bk: to_matrix(bracket_data) for bk, bracket_data in totals.items()}
-
-    all_data = {}
-    for bracket_data in totals.values():
-        for a, row in bracket_data.items():
-            for b, cell in row.items():
-                if int(a) >= int(b):  # dict keys here are strings -- see the int()
-                    continue          # note above the hero_ids normalization
-                dst = all_data.setdefault(a, {}).setdefault(b, {"games": 0, "wins_lo": 0})
-                dst["games"] += cell["games"]
-                dst["wins_lo"] += cell["wins_lo"]
-    matrices["all"] = to_matrix(all_data)
+    matrices["all"] = to_matrix(sum_matchup_totals_across_brackets(totals))
 
     print(f"  STRATZ matchup pull done: {request_count} requests, {time.time()-t0:.0f}s total")
     return matrices
