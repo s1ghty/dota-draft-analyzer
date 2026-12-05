@@ -31,8 +31,17 @@ STRATZ_URL = "https://api.stratz.com/graphql"
 def fetch_json(url, headers=None, data=None, timeout=30):
     headers = {"User-Agent": "dota-draft-analyzer/1.0 (personal tool)", **(headers or {})}
     req = urllib.request.Request(url, headers=headers, data=data)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.load(resp)
+    # 429 = throttled, even with daily quota left (seen live from OpenDota and
+    # STRATZ at once) -- wait it out instead of losing the rest of the run.
+    for wait in (15, 30, 60, 120, None):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.load(resp)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or wait is None:
+                raise
+            print(f"\n  429 Too Many Requests, retrying in {wait}s...")
+            time.sleep(wait)
 
 
 def save(name, obj):
