@@ -63,6 +63,34 @@ function buildEffectiveMatchupMatrix(openDotaMatrix, stratzMatrix, gamesFloor, s
   return merged;
 }
 
+// Interaction-only counter (weights.json: counter_interaction_only, default
+// off). A raw matchup delta d(A,B) mixes "A is strong against everyone" with
+// "A is specifically good against B": measured on the STRATZ all-bracket
+// matrix, 42% of delta variance is that hero-wide shared part, and by the
+// ranking's own numbers corr(counter_score, hero_baseline) climbs to 0.95-0.98
+// at 5 enemies -- late in a draft counter_score is mostly a second copy of
+// baseline. Subtracting each hero's average edge across all its opponents
+// from its whole row leaves only the pair-specific part. Row mean is the
+// plain average over every opponent in the row (not game-weighted). The
+// result is no longer antisymmetric (d'(A,B) != -d'(B,A)), which is fine
+// because counter_score reads the candidate's row and the penalty reads the
+// enemy's row.
+function centerMatchupRows(matrix) {
+  const out = {};
+  for (const a of Object.keys(matrix)) {
+    const opponents = Object.keys(matrix[a]);
+    if (opponents.length === 0) { out[a] = {}; continue; }
+    let sum = 0;
+    for (const b of opponents) sum += getMatchup(matrix, a, b);
+    const mean = sum / opponents.length;
+    out[a] = {};
+    for (const b of opponents) {
+      out[a][b] = { delta: getMatchup(matrix, a, b) - mean, games: getMatchupGames(matrix, a, b) };
+    }
+  }
+  return out;
+}
+
 // Bracket toggle (hero_baseline + role stats only -- matchup/synergy don't
 // have per-bracket data yet). bracket "all"/falsy -> heroBaseline.json's
 // existing bare-number value, unchanged (this is what makes "All" reproduce
@@ -310,12 +338,11 @@ function computeMatchupDeltaScale(matrix) {
   let sum = 0;
   let sumSq = 0;
   let n = 0;
-  const seen = new Set();
+  // every directed entry, not one orientation per pair: identical for the
+  // antisymmetric raw matrix (each pair contributes +d and -d), and the only
+  // correct reading for a row-centered matrix, which isn't antisymmetric.
   for (const a of Object.keys(matrix)) {
     for (const b of Object.keys(matrix[a])) {
-      const key = a < b ? `${a}|${b}` : `${b}|${a}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
       const d = getMatchup(matrix, a, b);
       sum += d;
       sumSq += d * d;
@@ -360,11 +387,13 @@ function finalScore(parts, weights, scales) {
   const baselineScale = s.baseline || 2.0;
   const rf = s.roleFit || { center: 0, scale: 1 };
   const clamp = (x) => Math.max(-1, Math.min(1, x));
-  const counterNorm = clamp(parts.counterScore * matchupScale);
+  // counter/penalty may carry their own per-draft scale (interaction-only
+  // mode, see rankCandidates); otherwise they share the matrix-wide one.
+  const counterNorm = clamp(parts.counterScore * (s.counter || matchupScale));
   const synergyNorm = normalizeFromNeutral(parts.synergyScore, 0.5);
   const roleFitNorm = clamp((parts.roleFit - rf.center) * rf.scale);
   const baselineNorm = clamp((parts.heroBaseline - 0.5) * baselineScale);
-  const counteredByNorm = clamp(parts.counteredByEnemy * matchupScale);
+  const counteredByNorm = clamp(parts.counteredByEnemy * (s.penalty || matchupScale));
   const playerAffinityVal = parts.playerAffinity || 0; // already 0..1-shaped
   return (
     w.counter_score * counterNorm +
@@ -492,11 +521,17 @@ function rankCandidates(ctx, data) {
     data.weights.matchup_stratz_games_floor,
     data.weights.matchup_source
   );
-  const effectiveData = { ...data, matchupMatrix: effectiveMatchup };
-  // computed once from the active matrix, not a fixed constant -- see
-  // computeMatchupDeltaScale's comment. Threaded through ctx so every
-  // candidate's finalScore() call in this pass uses the same scale.
-  const matchupScale = computeMatchupDeltaScale(effectiveMatchup);
+  // counter_score / the penalty / the UI's per-enemy breakdown read the
+  // interaction-only version when the switch is on; threat ranking below keeps
+  // the raw edges (it asks "who is strong", which is exactly the shared part).
+  const counterMatrix = data.weights.counter_interaction_only ? centerMatchupRows(effectiveMatchup) : effectiveMatchup;
+  // computed once from the matrix actually used for counter scoring, not a
+  // fixed constant -- see computeMatchupDeltaScale's comment. Threaded
+  // through ctx so every candidate's finalScore() call in this pass uses the
+  // same scale.
+  const matchupScale = computeMatchupDeltaScale(counterMatrix);
+
+  const effectiveData = { ...data, matchupMatrix: counterMatrix };
 
   const threatCtx = {
     ...ctx,
@@ -529,6 +564,30 @@ function rankCandidates(ctx, data) {
   }
   const roleFitSpread = computeSpreadScale(roleFitValues, 1.0);
   const scales = { matchup: matchupScale, baseline: baselineScale, roleFit: roleFitSpread };
+
+  // Interaction-only counter needs a per-draft scale. Its spread shrinks as
+  // enemies are added (pair-specific parts are independent across enemies and
+  // average out): with one matrix-wide scale, counter's share of the ranking
+  // fell 25% -> 13% -> 10% going from 1 to 3 to 5 enemies at pos 1 (and
+  // 26% -> 12% -> 7% at pos 4) against ~46% / ~40% with raw deltas, so the
+  // 0.35 weight stopped meaning anything late in a draft. Fit counter and
+  // penalty to their own std across the current candidate pool instead, so
+  // the weight holds at any draft size. (Raw-delta mode didn't need this: it
+  // stays at ~40-48% from 1 to 5 enemies.)
+  if (data.weights.counter_interaction_only) {
+    const kit = data.weights.kit_counter_bonus;
+    const pool = allHeroIds.filter(
+      (hid) => !excluded.has(hid) && roleFit(hid, ctx.role, data.heroRoleStats, data.weights.role_fit_pickrate_floor, ctx.bracket) !== null
+    );
+    scales.counter = computeSpreadScale(
+      pool.map((hid) => counterScore(hid, ctx.enemyTeamIds, counterMatrix, threat.normalized, data.heroCounters, kit)),
+      matchupScale
+    ).scale;
+    scales.penalty = computeSpreadScale(
+      pool.map((hid) => avgMatchupAgainst(counterMatrix, ctx.enemyTeamIds, hid)),
+      matchupScale
+    ).scale;
+  }
 
   const scored = [];
   for (const hid of allHeroIds) {
@@ -568,6 +627,7 @@ const api = {
   getSynergyGames,
   getHeroBaseline,
   buildEffectiveMatchupMatrix,
+  centerMatchupRows,
   hasKitCounter,
   counterScore,
   synergyScore,

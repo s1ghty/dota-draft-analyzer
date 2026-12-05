@@ -385,6 +385,50 @@ assert.ok(scaled.scales.matchup > 0 && Number.isFinite(scaled.scales.matchup), "
 assert.ok(scaled.scales.baseline > 0 && Number.isFinite(scaled.scales.baseline), "baseline scale is finite and positive");
 assert.ok(scaled.scales.roleFit.scale > 0 && Number.isFinite(scaled.scales.roleFit.scale), "role_fit scale is finite and positive");
 
+// --- interaction-only counter (weights.json: counter_interaction_only).
+// centerMatchupRows subtracts each hero's average edge across its opponents
+// from its whole row, leaving only the pair-specific part.
+const centerFixture = {
+  A: { B: { delta: 0.06, games: 500 }, C: { delta: 0.02, games: 400 } },   // A is strong overall (mean 0.04)
+  B: { A: { delta: -0.06, games: 500 }, C: { delta: -0.04, games: 300 } }, // mean -0.05
+  C: { A: { delta: -0.02, games: 400 }, B: { delta: 0.04, games: 300 } },  // mean 0.01
+};
+const centered = Scoring.centerMatchupRows(centerFixture);
+assert.ok(Math.abs(Scoring.getMatchup(centered, "A", "B") - 0.02) < 1e-12, "A vs B: 0.06 - A's row mean 0.04");
+assert.ok(Math.abs(Scoring.getMatchup(centered, "A", "C") + 0.02) < 1e-12, "A vs C: 0.02 - 0.04");
+for (const hero of ["A", "B", "C"]) {
+  const row = Object.keys(centered[hero]);
+  const rowMean = row.reduce((sum, o) => sum + Scoring.getMatchup(centered, hero, o), 0) / row.length;
+  assert.ok(Math.abs(rowMean) < 1e-12, `every centered row averages exactly 0 (${hero})`);
+}
+assert.strictEqual(Scoring.getMatchupGames(centered, "A", "B"), 500, "sample sizes carry through untouched");
+assert.strictEqual(centerFixture.A.B.delta, 0.06, "the input matrix is not mutated");
+// a hero that is simply strong against everyone has no pair-specific edge left
+const flat = Scoring.centerMatchupRows({ S: { X: { delta: 0.05, games: 9 }, Y: { delta: 0.05, games: 9 } } });
+assert.strictEqual(Scoring.getMatchup(flat, "S", "X"), 0, "uniformly strong hero -> zero interaction edge against anyone");
+
+// switch off (default) must not change anything; on must change which hero a
+// matchup favors when one candidate is just strong against everyone.
+const interactionData = {
+  heroes: { T: {}, E: {}, Strong: {}, Specific: {}, Filler: {} },
+  matchupMatrix: {
+    Strong:   { E: { delta: 0.04, games: 9000 }, Filler: { delta: 0.04, games: 9000 }, Specific: { delta: 0.04, games: 9000 } },
+    Specific: { E: { delta: 0.03, games: 9000 }, Filler: { delta: -0.03, games: 9000 }, Strong: { delta: -0.04, games: 9000 } },
+    Filler:   { E: { delta: -0.07, games: 9000 }, Strong: { delta: -0.04, games: 9000 }, Specific: { delta: 0.03, games: 9000 } },
+  },
+  synergyMatrix: {},
+  heroBaseline: { T: 0.5, E: 0.5, Strong: 0.5, Specific: 0.5, Filler: 0.5 },
+  heroRoleStats: { Strong: { "1": { winrate: 0.5, pickrate: 0.1 } }, Specific: { "1": { winrate: 0.5, pickrate: 0.1 } }, Filler: { "1": { winrate: 0.5, pickrate: 0.1 } } },
+  weights,
+};
+const interactionCtx = { role: "1", yourTeamIds: [], enemyTeamIds: ["E"], bannedIds: [], pickOrderIndexByHero: {} };
+const offRank = Scoring.rankCandidates(interactionCtx, { ...interactionData, weights: { ...weights, counter_interaction_only: false } });
+const onRank = Scoring.rankCandidates(interactionCtx, { ...interactionData, weights: { ...weights, counter_interaction_only: true } });
+assert.strictEqual(offRank.candidates[0].heroId, "Strong", "raw deltas: the hero that beats everyone ranks first against E");
+assert.strictEqual(onRank.candidates[0].heroId, "Specific", "interaction-only: Specific beats E by 0.0433 more than it beats its average opponent (row mean -0.0133), Strong by 0 more (it is just +0.04 against everyone), so Specific outranks it");
+assert.ok(onRank.scales.counter > 0 && Number.isFinite(onRank.scales.counter), "per-draft counter scale is finite and positive");
+assert.strictEqual(offRank.scales.counter, undefined, "switch off -> no per-draft counter scale, the matrix-wide one is used as before");
+
 // --- kit_counter_bonus must still only nudge, not override, a confidently
 // negative real signal -- re-verified against the full curated
 // hero_specific_counters.json set under the new STRATZ-calibrated scale

@@ -27,5 +27,6 @@
   "player_affinity_games_floor": 20,
   "player_affinity_games_cap": 100,
   "matchup_source": "stratz",
-  "matchup_stratz_games_floor": 20
+  "matchup_stratz_games_floor": 20,
+  "counter_interaction_only": false
 }
