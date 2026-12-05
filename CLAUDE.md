@@ -30,7 +30,9 @@ comment in `app/app.js` for the full reasoning).
   - `synergy_matrix.json` — OpenDota Explorer SQL: pair win rate when picked
     together on the same team.
   - `hero_baseline.json` — OpenDota `/heroStats` overall win rate.
-  - `hero_role_stats.json` — STRATZ per-position (1–5) win rate / pick rate.
+  - `hero_role_stats.json` — STRATZ per-position (1–5) win rate / pick rate,
+    from weekly buckets split on the patch release date (STRATZ's per-version
+    buckets and version list lag new patches by weeks or more).
   - `item_counters.json` — hand-curated tag → item rules (§4).
   - `weights.json` — every tunable number in the scoring system (§3): final
     score weights, base-threat weights, role-relevance table. Edit this, not

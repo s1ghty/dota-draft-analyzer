@@ -170,10 +170,11 @@ def get_current_patch():
 # pre-7.41f balance data alongside current data. Used specifically for the
 # STRATZ matchup pull's window (_patch_week_timestamps) -- NOT swapped in
 # for get_current_patch()'s other callers (build_hero_baseline only needs
-# patch *age in days* for a coarse 7-day-bucket blend, where a few weeks'
-# difference doesn't change the outcome; build_role_stats already detects
-# its own current version directly from STRATZ's returned gameVersionId
-# data, so it was never affected by this at all).
+# patch *age in days* for a coarse 7-day-bucket blend).
+#
+# STRATZ's list can also lag a whole major patch: two weeks after 7.42 shipped
+# (checked live 2026-12-04) it still topped out at 7.41f. So the boundary is
+# whichever of the two sources' latest patches is newer.
 def get_latest_stratz_patch(headers):
     query = "query { constants { gameVersions { id name asOfDateTime } } }"
     body = json.dumps({"query": query}).encode()
@@ -187,7 +188,12 @@ def get_latest_stratz_patch(headers):
         ts = v["asOfDateTime"]
         if ts <= now and (current is None or ts > current["date"]):
             current = {"id": v["id"], "name": v["name"], "date": ts}
-    return current
+    return newer_patch(current, get_current_patch())
+
+
+def newer_patch(a, b):
+    """The later-released of two patch dicts; either may be None."""
+    return max((p for p in (a, b) if p), key=lambda p: p["date"], default=None)
 
 
 # Shrinks a "since" estimate toward a "broad/fallback" estimate by sample
@@ -772,29 +778,12 @@ def build_synergy_matrix():
 
 
 # ---- hero_role_stats.json (STRATZ GraphQL) ----
-# Was heroStats.stats(positionIds:, groupByPosition:true) -- confirmed via
-# live schema introspection that this defaults to STRATZ's *current calendar
-# week only* when its optional `week` arg is omitted (their own schema doc:
-# "Leaving null gives the current week"), same "already recent, just fixed-
-# window" situation as hero_baseline's old bracket-sum. Switched to
-# heroStats.winGameVersion, which buckets matchCount/winCount by patch
-# (gameVersionId) directly -- confirmed live (2026-08-26, real API key) this
-# is patch-aware, not week-aware, and doesn't need any date math at all.
-#
-# One real surface mismatch found only by running this live: third-party
-# schema dumps (and STRATZ's own docs elsewhere) show a `gameVersionIds`
-# filter argument on winGameVersion -- the live schema (checked via
-# __type introspection) does NOT have it. Worked around by pulling all
-# versions in one call (take: 20000 comfortably covers every hero x every
-# patch STRATZ has ever tracked -- confirmed live, <4s for all 5 positions
-# in a single request) and filtering by gameVersionId client-side instead.
-#
-# "Current patch" is taken as the newest gameVersionId actually present in
-# the returned data, not the newest entry in constants.gameVersions -- a
-# patch can be registered there before STRATZ has bucketed any real match
-# data under it yet (confirmed live: id 182/"7.40b" existed in constants but
-# had zero winGameVersion rows for any hero; id 181/"7.40" was the newest
-# with real data).
+# From heroStats.winWeek: matchCount/winCount per hero per epoch-week bucket
+# (same Thursday-aligned buckets as the matchup pull). Used to be
+# winGameVersion, bucketed by patch, but STRATZ stopped adding new versions
+# to it: checked live 2026-12-04, its newest gameVersionId predated both
+# 7.41f and 7.42, so role stats had silently been stale for months. Weekly
+# buckets stay current and are split on the patch release date instead.
 STRATZ_POSITION_MAP = {
     "POSITION_1": "1", "POSITION_2": "2", "POSITION_3": "3",
     "POSITION_4": "4", "POSITION_5": "5",
@@ -804,20 +793,18 @@ STRATZ_POSITION_MAP = {
 # winrate is trusted close to fully over the broader fallback window (same
 # shrinkage shape as BASELINE_PATCH_TREND_K/SHRINKAGE_K).
 ROLE_STATS_PATCH_K = 1000
-# how many patches before the current one make up the fallback pool. Also
-# bounds *pickrate*'s window (unlike winrate, pickrate isn't blended by
-# recency -- how often a hero is played at a role is structural, not
-# something that needs to be this patch-fresh -- but it's still capped to
-# this window rather than a hero's entire multi-year history, so a hero's
-# pickrate at a role it hasn't been played at in years doesn't linger).
-ROLE_STATS_BROAD_LOOKBACK_VERSIONS = 3
+# how many week buckets before the patch make up the fallback pool (9 covered
+# exactly 7.41f when 7.42 shipped). Also bounds *pickrate*'s window (unlike
+# winrate, pickrate isn't blended by recency -- how often a hero is played at
+# a role is structural, not something that needs to be this patch-fresh).
+ROLE_STATS_BROAD_LOOKBACK_WEEKS = 9
 
 
 # STRATZ's own RankBracket enum (8 tiers, Herald..Immortal) grouped to match
 # BRACKET_GROUPS_OPENDOTA's 4 groups -- confirmed live via introspection that
-# winGameVersion's `bracketIds` arg takes this finer enum (not the 4-value
+# winWeek's (then winGameVersion's) `bracketIds` arg takes this finer enum (not the 4-value
 # RankBracketBasicEnum some other STRATZ fields use), and that it composes
-# cleanly with positionIds/gameVersionId in one query (tested live).
+# cleanly with positionIds in one query (tested live).
 BRACKET_GROUPS_STRATZ = {
     "herald_guardian": ["HERALD", "GUARDIAN"],
     "crusader_archon": ["CRUSADER", "ARCHON"],
@@ -829,11 +816,11 @@ BRACKET_GROUPS_STRATZ = {
 def _fetch_role_stats_heroStats(headers, bracket_ids):
     bracket_arg = f", bracketIds: [{', '.join(bracket_ids)}]" if bracket_ids else ""
     # one HTTP round-trip for all 5 positions via aliases, each pulling
-    # every hero x every patch version STRATZ has data for (optionally
+    # every hero x every week bucket STRATZ returns (~19 weeks; optionally
     # restricted to bracket_ids).
     position_fields = "\n".join(
-        f"    {stratz_pos}: winGameVersion(positionIds: [{stratz_pos}], take: 20000{bracket_arg}) "
-        f"{{ gameVersionId heroId matchCount winCount }}"
+        f"    {stratz_pos}: winWeek(positionIds: [{stratz_pos}], take: 20000{bracket_arg}) "
+        f"{{ week heroId matchCount winCount }}"
         for stratz_pos in STRATZ_POSITION_MAP
     )
     query = f"query {{\n  heroStats {{\n{position_fields}\n  }}\n}}"
@@ -847,20 +834,11 @@ def _fetch_role_stats_heroStats(headers, bracket_ids):
 # Factored out of build_role_stats() so the exact same since-patch/broad-
 # lookback blend can run once unfiltered ("All" -- byte-identical to before
 # this bracket toggle existed) and again per bracket group.
-def _aggregate_role_stats(hero_stats):
-    all_version_ids = {
-        row["gameVersionId"]
-        for stratz_pos in STRATZ_POSITION_MAP
-        for row in hero_stats[stratz_pos]
-    }
-    if not all_version_ids:
-        return {}
-    current_version = max(all_version_ids)
-    broad_versions = set(
-        sorted((v for v in all_version_ids if v < current_version), reverse=True)[
-            :ROLE_STATS_BROAD_LOOKBACK_VERSIONS
-        ]
-    )
+def _aggregate_role_stats(hero_stats, release):
+    # since = buckets starting on/after the patch release; broad = the weeks
+    # before them. The release's own (mixed) bucket counts as broad.
+    first = -(-int(release) // STRATZ_WEEK_SECONDS) * STRATZ_WEEK_SECONDS
+    oldest = first - ROLE_STATS_BROAD_LOOKBACK_WEEKS * STRATZ_WEEK_SECONDS
 
     # pickrate = this hero's share of games played *at that position*, not
     # of all games everywhere -- that's what makes weights.json's
@@ -869,14 +847,14 @@ def _aggregate_role_stats(hero_stats):
     per_hero = {}  # (hero_id, position) -> since/broad matches+wins, total matches
     for stratz_pos, pos in STRATZ_POSITION_MAP.items():
         for row in hero_stats[stratz_pos]:
-            gv = row["gameVersionId"]
-            if gv != current_version and gv not in broad_versions:
+            week = row["week"]
+            if week < oldest:
                 continue  # outside the current-patch + fallback window entirely
             hid = str(row["heroId"])
             matches, wins = row["matchCount"], row["winCount"]
             entry = per_hero.setdefault((hid, pos), {"since_m": 0, "since_w": 0, "broad_m": 0, "broad_w": 0, "total_m": 0})
             entry["total_m"] += matches
-            if gv == current_version:
+            if week >= first:
                 entry["since_m"] += matches
                 entry["since_w"] += wins
             else:
@@ -907,11 +885,12 @@ def build_role_stats(api_key):
     # "All" -- identical query/aggregation to before the bracket toggle
     # existed, so its winrate/pickrate values reproduce today's numbers
     # exactly. `games` is a new, purely additive field alongside them.
-    role_stats = _aggregate_role_stats(_fetch_role_stats_heroStats(headers, None))
+    release = get_latest_stratz_patch(headers)["date"]
+    role_stats = _aggregate_role_stats(_fetch_role_stats_heroStats(headers, None), release)
 
     for bracket_key, bracket_ids in BRACKET_GROUPS_STRATZ.items():
         try:
-            bracket_stats = _aggregate_role_stats(_fetch_role_stats_heroStats(headers, bracket_ids))
+            bracket_stats = _aggregate_role_stats(_fetch_role_stats_heroStats(headers, bracket_ids), release)
         except (urllib.error.URLError, RuntimeError) as e:
             print(f"  hero_role_stats bracket {bracket_key} FAILED ({e}) -- skipping, \"All\" still has today's data")
             continue

@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
-from build_data import sum_matchup_totals_across_brackets, synergy_excess, synergy_matrices_from_totals  # noqa: E402
+from build_data import sum_matchup_totals_across_brackets, synergy_excess, synergy_matrices_from_totals, newer_patch, _aggregate_role_stats  # noqa: E402
 
 # --- regression test: numeric, not lexicographic, hero-ID comparison.
 # Found live 2026-11: Drow Ranger(6) vs Pudge(14) had ~200k-350k real games
@@ -98,5 +98,20 @@ assert cell == m["b1"]["14"]["6"] and cell["games"] == 1000, "symmetric; games a
 # each hero's strength comes from its own list (here 0.52), so expected together
 # = 0.52 + 0.52 - 0.5 = 0.54; observed 0.52 -> excess -0.02, shrunk by 1000/3000
 assert abs(cell["winrate"] - (0.5 - 0.02 * 1000 / 3000)) < 1e-4, cell
+
+# --- patch boundary: STRATZ's version list can lag a whole major patch
+assert newer_patch({"name": "7.41f", "date": 100}, {"name": "7.42", "date": 200})["name"] == "7.42"
+assert newer_patch({"name": "7.42b", "date": 300}, {"name": "7.42", "date": 200})["name"] == "7.42b"
+assert newer_patch(None, {"name": "7.42", "date": 200})["name"] == "7.42"
+
+# --- role stats: weekly buckets split on the release date
+W = 604800
+release = 100 * W - 3600  # an hour before bucket 100 starts
+row = lambda week, m, w: {"week": week * W, "heroId": 1, "matchCount": m, "winCount": w}
+hs = {f"POSITION_{i}": [] for i in range(1, 6)}
+hs["POSITION_1"] = [row(100, 1000, 600), row(99, 1000, 400), row(80, 5000, 5000)]  # since / broad / too old
+cell = _aggregate_role_stats(hs, release)["1"]["1"]
+assert cell["games"] == 2000, "bucket older than the lookback is dropped"
+assert abs(cell["winrate"] - 0.5) < 1e-9, "since 60% (n=K) and broad 40% blend half and half"
 
 print("all build_data tests passed")
