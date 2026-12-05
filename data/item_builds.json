@@ -2,17 +2,17 @@
   "1": {
     "early_game_items": [
       "Boots of Speed",
-      "Ring of Health",
       "Power Treads",
+      "Ring of Health",
       "Broadsword",
       "Void Stone"
     ],
     "late_game_items": [
       "Ultimate Orb",
-      "Eaglesong",
-      "Butterfly",
       "Eye of Skadi",
-      "Black King Bar"
+      "Eaglesong",
+      "Black King Bar",
+      "Butterfly"
     ],
     "mid_game_items": [
       "Broadsword",
@@ -39,8 +39,8 @@
     ],
     "late_game_items": [
       "Ultimate Orb",
-      "Butterfly",
       "Black King Bar",
+      "Butterfly",
       "Eaglesong",
       "Hydra's Breath"
     ],
@@ -64,15 +64,15 @@
       "Boots of Speed",
       "Tranquil Boots",
       "Chainmail",
-      "Bottle",
-      "Phase Boots"
+      "Urn of Shadows",
+      "Bottle"
     ],
     "late_game_items": [
       "Eul's Scepter of Divinity",
       "Black King Bar",
       "Aghanim's Scepter",
-      "Force Staff",
-      "Blink Dagger"
+      "Blink Dagger",
+      "Consecrated Wraps"
     ],
     "mid_game_items": [
       "Blink Dagger",
@@ -86,7 +86,7 @@
       "Tango",
       "Blood Grenade",
       "Observer and Sentry Wards",
-      "Sentry Ward"
+      "Faerie Fire"
     ]
   },
   "101": {
@@ -102,14 +102,14 @@
       "Mystic Staff",
       "Force Staff",
       "Scythe of Vyse",
-      "Kaya"
+      "Aghanim's Scepter"
     ],
     "mid_game_items": [
       "Staff of Wizardry",
       "Arcane Boots",
       "Vitality Booster",
       "Rod of Atos",
-      "Kaya"
+      "Aghanim's Shard"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -125,28 +125,28 @@
       "Chainmail",
       "Phase Boots",
       "Null Talisman",
-      "Bracer"
+      "Wraith Band"
     ],
     "late_game_items": [
+      "Blink Dagger",
       "Orchid Malevolence",
       "Bloodthorn",
-      "Blink Dagger",
-      "Skull Basher",
-      "Sange"
+      "Soul Booster",
+      "Skull Basher"
     ],
     "mid_game_items": [
-      "Talisman of Evasion",
+      "Blade of Alacrity",
       "Sacred Relic",
       "Radiance",
-      "Diadem",
-      "Blade of Alacrity"
+      "Talisman of Evasion",
+      "Staff of Wizardry"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
+      "Circlet",
       "Magic Stick",
-      "Quelling Blade",
-      "Circlet"
+      "Faerie Fire"
     ]
   },
   "103": {
@@ -192,7 +192,7 @@
       "Shadow Blade",
       "Demon Edge",
       "Hyperstone",
-      "Assault Cuirass"
+      "Aghanim's Scepter"
     ],
     "mid_game_items": [
       "Blink Dagger",
@@ -212,15 +212,15 @@
   "105": {
     "early_game_items": [
       "Boots of Speed",
-      "Tranquil Boots",
-      "Urn of Shadows",
       "Arcane Boots",
-      "Bracer"
+      "Tranquil Boots",
+      "Chainmail",
+      "Wraith Band"
     ],
     "late_game_items": [
       "Force Staff",
-      "Consecrated Wraps",
       "Mystic Staff",
+      "Consecrated Wraps",
       "Soul Booster",
       "Scythe of Vyse"
     ],
@@ -233,33 +233,33 @@
     ],
     "start_game_items": [
       "Iron Branch",
-      "Observer and Sentry Wards",
       "Tango",
+      "Faerie Fire",
       "Blood Grenade",
-      "Faerie Fire"
+      "Observer and Sentry Wards"
     ]
   },
   "106": {
     "early_game_items": [
       "Boots of Speed",
       "Bottle",
-      "Urn of Shadows",
       "Chainmail",
+      "Urn of Shadows",
       "Phase Boots"
     ],
     "late_game_items": [
       "Aghanim's Scepter",
-      "Black King Bar",
       "Ultimate Orb",
-      "Shiva's Guard",
+      "Black King Bar",
+      "Kaya",
       "Sange"
     ],
     "mid_game_items": [
       "Spirit Vessel",
       "Ogre Axe",
       "Diadem",
-      "Staff of Wizardry",
-      "Mithril Hammer"
+      "Mithril Hammer",
+      "Aghanim's Shard"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -282,14 +282,14 @@
       "Shiva's Guard",
       "Sange",
       "Kaya and Sange",
-      "Kaya"
+      "Black King Bar"
     ],
     "mid_game_items": [
-      "Ogre Axe",
       "Spirit Vessel",
+      "Ogre Axe",
       "Mithril Hammer",
-      "Black King Bar",
-      "Diadem"
+      "Diadem",
+      "Black King Bar"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -305,28 +305,28 @@
       "Soul Ring",
       "Bracer",
       "Chainmail",
-      "Phase Boots"
+      "Power Treads"
     ],
     "late_game_items": [
-      "Shiva's Guard",
       "Black King Bar",
+      "Shiva's Guard",
       "Soul Booster",
-      "Mystic Staff",
-      "Crella's Crozier"
+      "Octarine Core",
+      "Mystic Staff"
     ],
     "mid_game_items": [
-      "Staff of Wizardry",
       "Ogre Axe",
+      "Staff of Wizardry",
       "Blade of Alacrity",
-      "Point Booster",
-      "Aghanim's Shard"
+      "Aghanim's Shard",
+      "Point Booster"
     ],
     "start_game_items": [
       "Gauntlets of Strength",
       "Iron Branch",
       "Tango",
       "Magic Stick",
-      "Enchanted Mango"
+      "Circlet"
     ]
   },
   "109": {
@@ -341,8 +341,8 @@
       "Ultimate Orb",
       "Demon Edge",
       "Eye of Skadi",
-      "Black King Bar",
-      "Eaglesong"
+      "Eaglesong",
+      "Black King Bar"
     ],
     "mid_game_items": [
       "Blade of Alacrity",
@@ -378,8 +378,8 @@
       "Blade of Alacrity",
       "Dragon Lance",
       "Yasha",
-      "Manta Style",
-      "Diadem"
+      "Staff of Wizardry",
+      "Manta Style"
     ],
     "start_game_items": [
       "Faerie Fire",
@@ -398,16 +398,16 @@
       "Diadem"
     ],
     "late_game_items": [
-      "Refresher Orb",
-      "Mystic Staff",
       "Shiva's Guard",
+      "Refresher Orb",
       "Aeon Disk",
+      "Mystic Staff",
       "Scythe of Vyse"
     ],
     "mid_game_items": [
       "Aghanim's Shard",
-      "Spirit Vessel",
       "Platemail",
+      "Spirit Vessel",
       "Diadem",
       "Staff of Wizardry"
     ],
@@ -416,7 +416,7 @@
       "Tango",
       "Faerie Fire",
       "Blood Grenade",
-      "Sentry Ward"
+      "Smoke of Deceit"
     ]
   },
   "111": {
@@ -444,23 +444,22 @@
     "start_game_items": [
       "Iron Branch",
       "Tango",
-      "Blood Grenade",
       "Observer and Sentry Wards",
+      "Blood Grenade",
       "Magic Stick"
     ]
   },
   "112": {
     "early_game_items": [
       "Boots of Speed",
-      "Power Treads",
-      "Null Talisman"
+      "Bloodslinger"
     ],
     "late_game_items": [
       "Force Staff",
+      "Aeon Disk",
       "Glimmer Cape",
       "Blink Dagger",
-      "Aeon Disk",
-      "Consecrated Wraps"
+      "Shadow Blade"
     ],
     "mid_game_items": [
       "Blink Dagger",
@@ -471,10 +470,10 @@
     ],
     "start_game_items": [
       "Iron Branch",
-      "Faerie Fire",
+      "Observer and Sentry Wards",
       "Tango",
-      "Blood Grenade",
-      "Observer and Sentry Wards"
+      "Faerie Fire",
+      "Blood Grenade"
     ]
   },
   "113": {
@@ -494,8 +493,8 @@
     ],
     "mid_game_items": [
       "Maelstrom",
-      "Hyperstone",
       "Mithril Hammer",
+      "Hyperstone",
       "Mjollnir",
       "Blitz Knuckles"
     ],
@@ -512,29 +511,29 @@
       "Boots of Speed",
       "Power Treads",
       "Wraith Band",
-      "Blade of Alacrity",
-      "Void Stone"
+      "Orb of Corrosion",
+      "Blade of Alacrity"
     ],
     "late_game_items": [
       "Ultimate Orb",
       "Black King Bar",
-      "Demon Edge",
       "Eye of Skadi",
+      "Demon Edge",
       "Skull Basher"
     ],
     "mid_game_items": [
-      "Mithril Hammer",
       "Ogre Axe",
-      "Broadsword",
-      "Desolator",
-      "Black King Bar"
+      "Mithril Hammer",
+      "Blade of Alacrity",
+      "Black King Bar",
+      "Broadsword"
     ],
     "start_game_items": [
       "Iron Branch",
       "Circlet",
       "Tango",
       "Faerie Fire",
-      "Quelling Blade"
+      "Slippers of Agility"
     ]
   },
   "119": {
@@ -542,14 +541,14 @@
       "Boots of Speed",
       "Tranquil Boots",
       "Urn of Shadows",
-      "Bracer",
-      "Null Talisman"
+      "Wraith Band",
+      "Bloodslinger"
     ],
     "late_game_items": [
       "Blink Dagger",
-      "Consecrated Wraps",
       "Eul's Scepter of Divinity",
-      "Mystic Staff",
+      "Consecrated Wraps",
+      "Aeon Disk",
       "Force Staff"
     ],
     "mid_game_items": [
@@ -564,7 +563,7 @@
       "Tango",
       "Blood Grenade",
       "Faerie Fire",
-      "Sentry Ward"
+      "Observer and Sentry Wards"
     ]
   },
   "12": {
@@ -572,8 +571,8 @@
       "Boots of Speed",
       "Power Treads",
       "Blade of Alacrity",
-      "Yasha",
-      "Wraith Band"
+      "Wraith Band",
+      "Yasha"
     ],
     "late_game_items": [
       "Ultimate Orb",
@@ -584,17 +583,17 @@
     ],
     "mid_game_items": [
       "Blade of Alacrity",
+      "Diadem",
       "Ogre Axe",
-      "Staff of Wizardry",
-      "Manta Style",
-      "Point Booster"
+      "Point Booster",
+      "Manta Style"
     ],
     "start_game_items": [
       "Iron Branch",
-      "Quelling Blade",
+      "Circlet",
       "Tango",
-      "Faerie Fire",
-      "Circlet"
+      "Quelling Blade",
+      "Faerie Fire"
     ]
   },
   "120": {
@@ -603,81 +602,81 @@
       "Bottle",
       "Power Treads",
       "Blade of Alacrity",
-      "Bracer"
+      "Falcon Blade"
     ],
     "late_game_items": [
       "Aghanim's Scepter",
       "Skull Basher",
-      "Soul Booster",
       "Eaglesong",
-      "Disperser"
+      "Disperser",
+      "Shiva's Guard"
     ],
     "mid_game_items": [
       "Blade of Alacrity",
       "Diffusal Blade",
       "Blink Dagger",
       "Aghanim's Shard",
-      "Point Booster"
+      "Ogre Axe"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
       "Observer Ward",
       "Circlet",
-      "Faerie Fire"
+      "Magic Stick"
     ]
   },
   "121": {
     "early_game_items": [
       "Boots of Speed",
       "Arcane Boots",
-      "Null Talisman",
       "Urn of Shadows",
+      "Bloodslinger",
       "Blink Dagger"
     ],
     "late_game_items": [
       "Blink Dagger",
       "Aghanim's Scepter",
-      "Mystic Staff",
       "Aeon Disk",
+      "Mystic Staff",
       "Scythe of Vyse"
     ],
     "mid_game_items": [
       "Arcane Boots",
-      "Staff of Wizardry",
       "Blink Dagger",
-      "Point Booster",
-      "Ogre Axe"
+      "Staff of Wizardry",
+      "Ogre Axe",
+      "Aghanim's Shard"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
       "Blood Grenade",
-      "Faerie Fire",
-      "Observer and Sentry Wards"
+      "Observer and Sentry Wards",
+      "Faerie Fire"
     ]
   },
   "123": {
     "early_game_items": [
       "Boots of Speed",
       "Urn of Shadows",
-      "Arcane Boots",
       "Wraith Band",
-      "Tranquil Boots"
+      "Chainmail",
+      "Arcane Boots"
     ],
     "late_game_items": [
       "Blink Dagger",
       "Force Staff",
-      "Mystic Staff",
       "Consecrated Wraps",
-      "Glimmer Cape"
+      "Mystic Staff",
+      "Scythe of Vyse"
     ],
     "mid_game_items": [
       "Essence Distiller",
-      "Staff of Wizardry",
       "Arcane Boots",
+      "Blink Dagger",
       "Aghanim's Shard",
-      "Vitality Booster"
+      "Staff of Wizardry"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -692,29 +691,29 @@
       "Boots of Speed",
       "Bottle",
       "Urn of Shadows",
-      "Diadem",
-      "Power Treads"
+      "Power Treads",
+      "Wraith Band"
     ],
     "late_game_items": [
-      "Aghanim's Scepter",
-      "Yasha",
-      "Black King Bar",
       "Ultimate Orb",
-      "Soul Booster"
+      "Aghanim's Scepter",
+      "Eye of Skadi",
+      "Black King Bar",
+      "Witch Blade"
     ],
     "mid_game_items": [
-      "Staff of Wizardry",
-      "Spirit Vessel",
       "Aghanim's Shard",
-      "Kaya",
-      "Blade of Alacrity"
+      "Staff of Wizardry",
+      "Blade of Alacrity",
+      "Spirit Vessel",
+      "Diadem"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
       "Observer Ward",
-      "Faerie Fire",
-      "Circlet"
+      "Circlet",
+      "Faerie Fire"
     ]
   },
   "128": {
@@ -727,8 +726,8 @@
     ],
     "late_game_items": [
       "Yasha",
-      "Black King Bar",
       "Yasha and Kaya",
+      "Black King Bar",
       "Shiva's Guard",
       "Refresher Orb"
     ],
@@ -749,9 +748,9 @@
   },
   "129": {
     "early_game_items": [
-      "Bracer",
       "Boots of Speed",
       "Chainmail",
+      "Bracer",
       "Soul Ring",
       "Phase Boots"
     ],
@@ -759,15 +758,15 @@
       "Black King Bar",
       "Mystic Staff",
       "Scythe of Vyse",
-      "Reaver",
-      "Refresher Orb"
+      "Refresher Orb",
+      "Reaver"
     ],
     "mid_game_items": [
       "Blink Dagger",
-      "Aghanim's Shard",
       "Mithril Hammer",
       "Ogre Axe",
-      "Phase Boots"
+      "Aghanim's Shard",
+      "Black King Bar"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -810,28 +809,28 @@
   "131": {
     "early_game_items": [
       "Boots of Speed",
-      "Arcane Boots",
       "Urn of Shadows",
-      "Staff of Wizardry"
+      "Arcane Boots",
+      "Bloodslinger"
     ],
     "late_game_items": [
       "Blink Dagger",
-      "Aether Lens",
-      "Aghanim's Scepter",
       "Aeon Disk",
-      "Force Staff"
+      "Force Staff",
+      "Aghanim's Scepter",
+      "Consecrated Wraps"
     ],
     "mid_game_items": [
       "Arcane Boots",
-      "Staff of Wizardry",
       "Blink Dagger",
       "Essence Distiller",
+      "Staff of Wizardry",
       "Eul's Scepter of Divinity"
     ],
     "start_game_items": [
       "Iron Branch",
-      "Faerie Fire",
       "Observer and Sentry Wards",
+      "Faerie Fire",
       "Tango",
       "Blood Grenade"
     ]
@@ -839,17 +838,17 @@
   "135": {
     "early_game_items": [
       "Boots of Speed",
-      "Soul Ring",
       "Chainmail",
+      "Soul Ring",
       "Phase Boots",
       "Bracer"
     ],
     "late_game_items": [
-      "Skull Basher",
       "Black King Bar",
       "Hyperstone",
+      "Skull Basher",
       "Assault Cuirass",
-      "Sange"
+      "Harpoon"
     ],
     "mid_game_items": [
       "Ogre Axe",
@@ -863,7 +862,7 @@
       "Gauntlets of Strength",
       "Tango",
       "Circlet",
-      "Quelling Blade"
+      "Magic Stick"
     ]
   },
   "136": {
@@ -876,8 +875,8 @@
     ],
     "late_game_items": [
       "Blink Dagger",
-      "Skull Basher",
       "Black King Bar",
+      "Skull Basher",
       "Sange",
       "Abyssal Blade"
     ],
@@ -899,8 +898,8 @@
   "137": {
     "early_game_items": [
       "Chainmail",
-      "Boots of Speed",
       "Phase Boots",
+      "Boots of Speed",
       "Soul Ring",
       "Bottle"
     ],
@@ -908,8 +907,8 @@
       "Aghanim's Scepter",
       "Shiva's Guard",
       "Reaver",
-      "Black King Bar",
-      "Heart of Tarrasque"
+      "Heart of Tarrasque",
+      "Black King Bar"
     ],
     "mid_game_items": [
       "Ogre Axe",
@@ -923,7 +922,7 @@
       "Gauntlets of Strength",
       "Tango",
       "Observer Ward",
-      "Magic Stick"
+      "Faerie Fire"
     ]
   },
   "138": {
@@ -931,8 +930,8 @@
       "Boots of Speed",
       "Power Treads",
       "Falcon Blade",
-      "Null Talisman",
-      "Javelin"
+      "Javelin",
+      "Null Talisman"
     ],
     "late_game_items": [
       "Demon Edge",
@@ -943,14 +942,14 @@
     ],
     "mid_game_items": [
       "Mithril Hammer",
-      "Maelstrom",
       "Blade of Alacrity",
+      "Maelstrom",
       "Dragon Lance",
       "Staff of Wizardry"
     ],
     "start_game_items": [
-      "Iron Branch",
       "Faerie Fire",
+      "Iron Branch",
       "Magic Wand",
       "Tango",
       "Circlet"
@@ -966,14 +965,14 @@
     ],
     "late_game_items": [
       "Black King Bar",
-      "Shiva's Guard",
       "Blink Dagger",
+      "Shiva's Guard",
       "Aghanim's Scepter",
       "Reaver"
     ],
     "mid_game_items": [
-      "Blink Dagger",
       "Ogre Axe",
+      "Blink Dagger",
       "Staff of Wizardry",
       "Point Booster",
       "Blade of Alacrity"
@@ -982,8 +981,8 @@
       "Iron Branch",
       "Gauntlets of Strength",
       "Tango",
-      "Observer and Sentry Wards",
-      "Circlet"
+      "Circlet",
+      "Observer and Sentry Wards"
     ]
   },
   "145": {
@@ -991,29 +990,29 @@
       "Boots of Speed",
       "Power Treads",
       "Ring of Health",
-      "Void Stone",
-      "Perseverance"
+      "Wraith Band",
+      "Falcon Blade"
     ],
     "late_game_items": [
-      "Aghanim's Scepter",
       "Demon Edge",
+      "Aghanim's Scepter",
       "Crystalys",
-      "Daedalus",
-      "Blink Dagger"
+      "Ultimate Orb",
+      "Daedalus"
     ],
     "mid_game_items": [
       "Mithril Hammer",
-      "Mage Slayer",
       "Desolator",
       "Ogre Axe",
-      "Blade of Alacrity"
+      "Blade of Alacrity",
+      "Mage Slayer"
     ],
     "start_game_items": [
       "Iron Branch",
       "Circlet",
       "Faerie Fire",
       "Tango",
-      "Quelling Blade"
+      "Magic Stick"
     ]
   },
   "15": {
@@ -1022,7 +1021,7 @@
       "Power Treads",
       "Wraith Band",
       "Falcon Blade",
-      "Blade of Alacrity"
+      "Void Stone"
     ],
     "late_game_items": [
       "Reaver",
@@ -1036,14 +1035,14 @@
       "Yasha",
       "Blade of Alacrity",
       "Mithril Hammer",
-      "Diadem"
+      "Black King Bar"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
       "Circlet",
-      "Magic Stick",
-      "Faerie Fire"
+      "Faerie Fire",
+      "Magic Stick"
     ]
   },
   "155": {
@@ -1055,22 +1054,22 @@
       "Bracer"
     ],
     "late_game_items": [
-      "Aghanim's Scepter",
       "Black King Bar",
+      "Aghanim's Scepter",
       "Ultimate Orb",
       "Linken's Sphere",
       "Soul Booster"
     ],
     "mid_game_items": [
       "Ogre Axe",
-      "Kaya",
       "Staff of Wizardry",
+      "Kaya",
       "Aghanim's Shard",
       "Sange"
     ],
     "start_game_items": [
-      "Iron Branch",
       "Gauntlets of Strength",
+      "Iron Branch",
       "Tango",
       "Magic Stick",
       "Faerie Fire"
@@ -1079,24 +1078,24 @@
   "16": {
     "early_game_items": [
       "Boots of Speed",
-      "Bottle",
       "Chainmail",
       "Phase Boots",
-      "Blink Dagger"
+      "Bottle",
+      "Ogre Axe"
     ],
     "late_game_items": [
       "Black King Bar",
       "Shiva's Guard",
-      "Skull Basher",
-      "Aghanim's Scepter",
-      "Refresher Orb"
+      "Soul Booster",
+      "Blink Dagger",
+      "Octarine Core"
     ],
     "mid_game_items": [
       "Ogre Axe",
-      "Blink Dagger",
       "Staff of Wizardry",
-      "Point Booster",
-      "Blade of Alacrity"
+      "Blade of Alacrity",
+      "Aghanim's Scepter",
+      "Point Booster"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -1119,37 +1118,37 @@
       "Parasma",
       "Ultimate Orb",
       "Black King Bar",
-      "Witch Blade"
+      "Sange"
     ],
     "mid_game_items": [
       "Ogre Axe",
       "Staff of Wizardry",
       "Kaya",
-      "Blitz Knuckles",
-      "Oblivion Staff"
+      "Oblivion Staff",
+      "Blitz Knuckles"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
       "Faerie Fire",
       "Observer Ward",
-      "Circlet"
+      "Magic Stick"
     ]
   },
   "18": {
     "early_game_items": [
       "Boots of Speed",
-      "Power Treads",
       "Morbid Mask",
-      "Broadsword",
-      "Mask of Madness"
+      "Power Treads",
+      "Mask of Madness",
+      "Broadsword"
     ],
     "late_game_items": [
       "Demon Edge",
       "Daedalus",
       "Harpoon",
       "Eaglesong",
-      "Reaver"
+      "Swift Blink"
     ],
     "mid_game_items": [
       "Ogre Axe",
@@ -1162,8 +1161,8 @@
       "Gauntlets of Strength",
       "Iron Branch",
       "Quelling Blade",
-      "Tango",
-      "Magic Stick"
+      "Magic Stick",
+      "Tango"
     ]
   },
   "19": {
@@ -1176,17 +1175,17 @@
     ],
     "late_game_items": [
       "Demon Edge",
-      "Black King Bar",
       "Crystalys",
-      "Harpoon",
-      "Daedalus"
+      "Black King Bar",
+      "Daedalus",
+      "Harpoon"
     ],
     "mid_game_items": [
       "Blink Dagger",
       "Ogre Axe",
       "Echo Sabre",
-      "Broadsword",
-      "Mithril Hammer"
+      "Mithril Hammer",
+      "Broadsword"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -1207,23 +1206,23 @@
     "late_game_items": [
       "Black King Bar",
       "Reaver",
+      "Lotus Orb",
       "Heart of Tarrasque",
-      "Shiva's Guard",
-      "Lotus Orb"
+      "Soul Booster"
     ],
     "mid_game_items": [
       "Blink Dagger",
-      "Ogre Axe",
       "Blade Mail",
-      "Mithril Hammer",
-      "Broadsword"
+      "Ogre Axe",
+      "Broadsword",
+      "Mithril Hammer"
     ],
     "start_game_items": [
       "Gauntlets of Strength",
       "Iron Branch",
-      "Ring of Protection",
       "Tango",
-      "Faerie Fire"
+      "Ring of Protection",
+      "Circlet"
     ]
   },
   "20": {
@@ -1236,17 +1235,17 @@
     ],
     "late_game_items": [
       "Eaglesong",
+      "Dragon Lance",
       "Manta Style",
       "Hydra's Breath",
-      "Butterfly",
-      "Aghanim's Scepter"
+      "Butterfly"
     ],
     "mid_game_items": [
       "Blade of Alacrity",
       "Staff of Wizardry",
       "Specialist's Array",
-      "Broadsword",
-      "Ogre Axe"
+      "Ogre Axe",
+      "Broadsword"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -1259,31 +1258,31 @@
   "21": {
     "early_game_items": [
       "Boots of Speed",
-      "Null Talisman",
-      "Javelin",
       "Power Treads",
-      "Urn of Shadows"
+      "Urn of Shadows",
+      "Wraith Band",
+      "Null Talisman"
     ],
     "late_game_items": [
       "Blink Dagger",
-      "Demon Edge",
-      "Black King Bar",
       "Consecrated Wraps",
-      "Crystalys"
+      "Black King Bar",
+      "Demon Edge",
+      "Dragon Lance"
     ],
     "mid_game_items": [
       "Essence Distiller",
+      "Vitality Booster",
       "Mithril Hammer",
-      "Maelstrom",
-      "Ogre Axe",
-      "Hyperstone"
+      "Blade of Alacrity",
+      "Consecrated Wraps"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
       "Circlet",
-      "Faerie Fire",
-      "Blood Grenade"
+      "Observer and Sentry Wards",
+      "Faerie Fire"
     ]
   },
   "22": {
@@ -1305,15 +1304,15 @@
       "Staff of Wizardry",
       "Ogre Axe",
       "Point Booster",
-      "Blade of Alacrity",
-      "Aghanim's Shard"
+      "Aghanim's Shard",
+      "Blade of Alacrity"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
       "Observer Ward",
-      "Faerie Fire",
-      "Enchanted Mango"
+      "Enchanted Mango",
+      "Faerie Fire"
     ]
   },
   "23": {
@@ -1327,16 +1326,16 @@
     "late_game_items": [
       "Demon Edge",
       "Shiva's Guard",
-      "Aghanim's Scepter",
       "Black King Bar",
-      "Daedalus"
+      "Aghanim's Scepter",
+      "Mystic Staff"
     ],
     "mid_game_items": [
       "Ogre Axe",
       "Mithril Hammer",
-      "Blade of Alacrity",
       "Point Booster",
-      "Staff of Wizardry"
+      "Blade of Alacrity",
+      "Black King Bar"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -1358,8 +1357,8 @@
       "Black King Bar",
       "Demon Edge",
       "Yasha",
-      "Yasha and Kaya",
-      "Blink Dagger"
+      "Blink Dagger",
+      "Yasha and Kaya"
     ],
     "mid_game_items": [
       "Staff of Wizardry",
@@ -1380,23 +1379,23 @@
     "early_game_items": [
       "Boots of Speed",
       "Tranquil Boots",
-      "Bracer",
       "Power Treads",
+      "Bracer",
       "Null Talisman"
     ],
     "late_game_items": [
       "Force Staff",
       "Glimmer Cape",
-      "Blink Dagger",
-      "Aether Lens",
-      "Aeon Disk"
+      "Shadow Blade",
+      "Aeon Disk",
+      "Aether Lens"
     ],
     "mid_game_items": [
       "Blink Dagger",
       "Staff of Wizardry",
+      "Ogre Axe",
       "Ghost Scepter",
-      "Force Staff",
-      "Ogre Axe"
+      "Glimmer Cape"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -1411,14 +1410,15 @@
       "Boots of Speed",
       "Tranquil Boots",
       "Arcane Boots",
-      "Void Stone"
+      "Void Stone",
+      "Bracer"
     ],
     "late_game_items": [
       "Aether Lens",
       "Glimmer Cape",
       "Force Staff",
-      "Blink Dagger",
-      "Black King Bar"
+      "Black King Bar",
+      "Blink Dagger"
     ],
     "mid_game_items": [
       "Blink Dagger",
@@ -1460,9 +1460,9 @@
     "start_game_items": [
       "Iron Branch",
       "Gauntlets of Strength",
-      "Tango",
       "Circlet",
-      "Observer Ward"
+      "Tango",
+      "Faerie Fire"
     ]
   },
   "29": {
@@ -1470,12 +1470,12 @@
       "Boots of Speed",
       "Chainmail",
       "Phase Boots",
-      "Bracer",
-      "Soul Ring"
+      "Soul Ring",
+      "Bracer"
     ],
     "late_game_items": [
-      "Mystic Staff",
       "Shiva's Guard",
+      "Mystic Staff",
       "Aghanim's Scepter",
       "Scythe of Vyse",
       "Black King Bar"
@@ -1491,8 +1491,8 @@
       "Gauntlets of Strength",
       "Iron Branch",
       "Tango",
-      "Quelling Blade",
-      "Magic Stick"
+      "Magic Stick",
+      "Quelling Blade"
     ]
   },
   "3": {
@@ -1507,50 +1507,51 @@
       "Aghanim's Scepter",
       "Blink Dagger",
       "Aether Lens",
-      "Force Staff",
-      "Glimmer Cape"
+      "Boots of Travel",
+      "Force Staff"
     ],
     "mid_game_items": [
       "Point Booster",
       "Ogre Axe",
       "Arcane Boots",
-      "Aether Lens",
-      "Staff of Wizardry"
+      "Staff of Wizardry",
+      "Aether Lens"
     ],
     "start_game_items": [
       "Iron Branch",
       "Observer and Sentry Wards",
       "Tango",
       "Blood Grenade",
-      "Smoke of Deceit"
+      "Faerie Fire"
     ]
   },
   "30": {
     "early_game_items": [
       "Boots of Speed",
-      "Arcane Boots",
+      "Bloodslinger",
+      "Null Talisman",
       "Urn of Shadows",
-      "Null Talisman"
+      "Arcane Boots"
     ],
     "late_game_items": [
       "Blink Dagger",
-      "Force Staff",
       "Solar Crest",
-      "Aeon Disk",
-      "Vladmir's Offering"
+      "Force Staff",
+      "Glimmer Cape",
+      "Aeon Disk"
     ],
     "mid_game_items": [
       "Arcane Boots",
+      "Blink Dagger",
       "Pavise",
       "Aghanim's Shard",
-      "Blink Dagger",
       "Glimmer Cape"
     ],
     "start_game_items": [
       "Iron Branch",
-      "Observer and Sentry Wards",
-      "Tango",
       "Blood Grenade",
+      "Tango",
+      "Observer and Sentry Wards",
       "Smoke of Deceit"
     ]
   },
@@ -1558,29 +1559,30 @@
     "early_game_items": [
       "Boots of Speed",
       "Tranquil Boots",
+      "Urn of Shadows",
       "Shadow Amulet",
-      "Arcane Boots"
+      "Bloodslinger"
     ],
     "late_game_items": [
       "Aghanim's Scepter",
       "Blink Dagger",
-      "Aeon Disk",
       "Glimmer Cape",
-      "Solar Crest"
+      "Aeon Disk",
+      "Force Staff"
     ],
     "mid_game_items": [
       "Aghanim's Shard",
       "Blink Dagger",
       "Glimmer Cape",
       "Staff of Wizardry",
-      "Force Staff"
+      "Ghost Scepter"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
       "Blood Grenade",
-      "Observer and Sentry Wards",
-      "Smoke of Deceit"
+      "Enchanted Mango",
+      "Sentry Ward"
     ]
   },
   "32": {
@@ -1588,13 +1590,13 @@
       "Boots of Speed",
       "Power Treads",
       "Wraith Band",
-      "Blade of Alacrity",
-      "Orb of Corrosion"
+      "Orb of Corrosion",
+      "Blade of Alacrity"
     ],
     "late_game_items": [
       "Eaglesong",
-      "Manta Style",
       "Disperser",
+      "Manta Style",
       "Skull Basher",
       "Black King Bar"
     ],
@@ -1603,14 +1605,14 @@
       "Diffusal Blade",
       "Yasha",
       "Diadem",
-      "Manta Style"
+      "Power Treads"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
+      "Circlet",
       "Quelling Blade",
-      "Observer Ward",
-      "Circlet"
+      "Slippers of Agility"
     ]
   },
   "33": {
@@ -1625,8 +1627,8 @@
       "Aghanim's Scepter",
       "Black King Bar",
       "Shiva's Guard",
-      "Octarine Core",
-      "Soul Booster"
+      "Soul Booster",
+      "Octarine Core"
     ],
     "mid_game_items": [
       "Blink Dagger",
@@ -1638,8 +1640,8 @@
     "start_game_items": [
       "Iron Branch",
       "Tango",
-      "Faerie Fire",
       "Ring of Regen",
+      "Faerie Fire",
       "Magic Stick"
     ]
   },
@@ -1679,7 +1681,7 @@
       "Boots of Speed",
       "Power Treads",
       "Blade of Alacrity",
-      "Morbid Mask"
+      "Javelin"
     ],
     "late_game_items": [
       "Demon Edge",
@@ -1697,8 +1699,8 @@
     ],
     "start_game_items": [
       "Iron Branch",
-      "Circlet",
       "Slippers of Agility",
+      "Circlet",
       "Observer Ward",
       "Tango"
     ]
@@ -1712,16 +1714,16 @@
       "Sacred Relic"
     ],
     "late_game_items": [
-      "Heart of Tarrasque",
       "Reaver",
+      "Heart of Tarrasque",
       "Black King Bar",
-      "Shiva's Guard",
-      "Boots of Travel 2"
+      "Boots of Travel 2",
+      "Shiva's Guard"
     ],
     "mid_game_items": [
       "Radiance",
-      "Aghanim's Shard",
       "Talisman of Evasion",
+      "Aghanim's Shard",
       "Sacred Relic",
       "Boots of Travel"
     ],
@@ -1736,65 +1738,65 @@
   "37": {
     "early_game_items": [
       "Boots of Speed",
-      "Arcane Boots",
-      "Null Talisman"
+      "Bloodslinger",
+      "Arcane Boots"
     ],
     "late_game_items": [
-      "Aghanim's Scepter",
       "Blink Dagger",
-      "Glimmer Cape",
+      "Aghanim's Scepter",
+      "Solar Crest",
       "Force Staff",
-      "Refresher Orb"
+      "Vladmir's Offering"
     ],
     "mid_game_items": [
       "Arcane Boots",
-      "Glimmer Cape",
       "Pavise",
       "Solar Crest",
-      "Aghanim's Shard"
+      "Staff of Wizardry",
+      "Glimmer Cape"
     ],
     "start_game_items": [
       "Iron Branch",
       "Blood Grenade",
+      "Smoke of Deceit",
       "Tango",
-      "Observer and Sentry Wards",
-      "Smoke of Deceit"
+      "Observer and Sentry Wards"
     ]
   },
   "38": {
     "early_game_items": [
-      "Helm of Iron Will",
       "Boots of Speed",
+      "Helm of Iron Will",
       "Helm of the Dominator",
-      "Null Talisman",
-      "Arcane Boots"
+      "Arcane Boots",
+      "Bottle"
     ],
     "late_game_items": [
-      "Black King Bar",
       "Assault Cuirass",
       "Hyperstone",
+      "Black King Bar",
       "Blink Dagger",
-      "Sacred Relic"
+      "Mystic Staff"
     ],
     "mid_game_items": [
       "Ogre Axe",
-      "Ultimate Orb",
-      "Helm of the Overlord",
+      "Mithril Hammer",
       "Blink Dagger",
-      "Mithril Hammer"
+      "Black King Bar",
+      "Ultimate Orb"
     ],
     "start_game_items": [
       "Iron Branch",
-      "Sage's Mask",
       "Tango",
-      "Magic Stick",
-      "Circlet"
+      "Sage's Mask",
+      "Circlet",
+      "Magic Stick"
     ]
   },
   "39": {
     "early_game_items": [
-      "Bottle",
       "Boots of Speed",
+      "Bottle",
       "Power Treads",
       "Null Talisman",
       "Soul Ring"
@@ -1811,13 +1813,13 @@
       "Staff of Wizardry",
       "Kaya",
       "Point Booster",
-      "Blade of Alacrity"
+      "Sange"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
-      "Faerie Fire",
       "Observer Ward",
+      "Faerie Fire",
       "Sentry Ward"
     ]
   },
@@ -1860,11 +1862,11 @@
       "Power Treads"
     ],
     "late_game_items": [
-      "Force Staff",
       "Aghanim's Scepter",
-      "Pipe of Insight",
+      "Force Staff",
       "Glimmer Cape",
-      "Blink Dagger"
+      "Blink Dagger",
+      "Lotus Orb"
     ],
     "mid_game_items": [
       "Arcane Boots",
@@ -1944,54 +1946,54 @@
   "43": {
     "early_game_items": [
       "Boots of Speed",
-      "Bottle",
       "Null Talisman",
-      "Power Treads",
-      "Chainmail"
+      "Bottle",
+      "Chainmail",
+      "Phase Boots"
     ],
     "late_game_items": [
       "Shiva's Guard",
       "Black King Bar",
       "Blink Dagger",
       "Mystic Staff",
-      "Scythe of Vyse"
+      "Soul Booster"
     ],
     "mid_game_items": [
       "Staff of Wizardry",
       "Ogre Axe",
-      "Mithril Hammer",
       "Eul's Scepter of Divinity",
-      "Vitality Booster"
+      "Vitality Booster",
+      "Mithril Hammer"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
-      "Faerie Fire",
       "Circlet",
+      "Faerie Fire",
       "Observer Ward"
     ]
   },
   "44": {
     "early_game_items": [
       "Boots of Speed",
-      "Ring of Health",
       "Power Treads",
-      "Void Stone",
-      "Broadsword"
+      "Ring of Health",
+      "Broadsword",
+      "Void Stone"
     ],
     "late_game_items": [
       "Skull Basher",
       "Reaver",
-      "Satanic",
       "Black King Bar",
-      "Sange"
+      "Satanic",
+      "Sacred Relic"
     ],
     "mid_game_items": [
       "Mithril Hammer",
       "Broadsword",
       "Battle Fury",
-      "Desolator",
-      "Ogre Axe"
+      "Ogre Axe",
+      "Desolator"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -2011,8 +2013,8 @@
     ],
     "late_game_items": [
       "Aether Lens",
-      "Glimmer Cape",
       "Blink Dagger",
+      "Glimmer Cape",
       "Force Staff",
       "Aghanim's Scepter"
     ],
@@ -2021,7 +2023,7 @@
       "Glimmer Cape",
       "Aether Lens",
       "Staff of Wizardry",
-      "Kaya"
+      "Vitality Booster"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -2048,8 +2050,8 @@
     ],
     "mid_game_items": [
       "Mithril Hammer",
-      "Blink Dagger",
       "Desolator",
+      "Blink Dagger",
       "Dragon Lance",
       "Blade of Alacrity"
     ],
@@ -2064,8 +2066,8 @@
   "47": {
     "early_game_items": [
       "Boots of Speed",
-      "Wraith Band",
       "Power Treads",
+      "Wraith Band",
       "Null Talisman",
       "Bracer"
     ],
@@ -2073,8 +2075,8 @@
       "Ultimate Orb",
       "Black King Bar",
       "Eye of Skadi",
-      "Hurricane Pike",
-      "Force Staff"
+      "Manta Style",
+      "Blink Dagger"
     ],
     "mid_game_items": [
       "Blade of Alacrity",
@@ -2101,15 +2103,15 @@
     ],
     "late_game_items": [
       "Eaglesong",
-      "Black King Bar",
       "Reaver",
       "Butterfly",
-      "Satanic"
+      "Satanic",
+      "Demon Edge"
     ],
     "mid_game_items": [
       "Blade of Alacrity",
-      "Diadem",
       "Yasha",
+      "Diadem",
       "Manta Style",
       "Ogre Axe"
     ],
@@ -2118,7 +2120,7 @@
       "Faerie Fire",
       "Circlet",
       "Tango",
-      "Magic Stick"
+      "Magic Wand"
     ]
   },
   "49": {
@@ -2127,19 +2129,19 @@
       "Power Treads",
       "Soul Ring",
       "Bracer",
-      "Blink Dagger"
+      "Wraith Band"
     ],
     "late_game_items": [
-      "Octarine Core",
-      "Soul Booster",
       "Aghanim's Scepter",
-      "Black King Bar",
-      "Shiva's Guard"
+      "Soul Booster",
+      "Octarine Core",
+      "Reaver",
+      "Black King Bar"
     ],
     "mid_game_items": [
+      "Ogre Axe",
       "Blink Dagger",
       "Aghanim's Shard",
-      "Ogre Axe",
       "Mithril Hammer",
       "Black King Bar"
     ],
@@ -2147,8 +2149,8 @@
       "Iron Branch",
       "Gauntlets of Strength",
       "Circlet",
-      "Observer Ward",
-      "Tango"
+      "Magic Stick",
+      "Observer Ward"
     ]
   },
   "5": {
@@ -2161,15 +2163,15 @@
     ],
     "late_game_items": [
       "Blink Dagger",
-      "Glimmer Cape",
       "Black King Bar",
+      "Glimmer Cape",
       "Force Staff",
       "Solar Crest"
     ],
     "mid_game_items": [
       "Aghanim's Shard",
-      "Glimmer Cape",
       "Staff of Wizardry",
+      "Glimmer Cape",
       "Blink Dagger",
       "Force Staff"
     ],
@@ -2183,26 +2185,30 @@
   },
   "50": {
     "early_game_items": [
-      "Boots of Speed"
+      "Boots of Speed",
+      "Bloodslinger",
+      "Arcane Boots",
+      "Power Treads",
+      "Wraith Band"
     ],
     "late_game_items": [
       "Blink Dagger",
       "Glimmer Cape",
       "Aeon Disk",
-      "Solar Crest",
-      "Eul's Scepter of Divinity"
+      "Force Staff",
+      "Holy Locket"
     ],
     "mid_game_items": [
       "Holy Locket",
       "Arcane Boots",
       "Blink Dagger",
-      "Mekansm",
-      "Pavise"
+      "Staff of Wizardry",
+      "Mekansm"
     ],
     "start_game_items": [
       "Iron Branch",
-      "Observer and Sentry Wards",
       "Tango",
+      "Observer and Sentry Wards",
       "Blood Grenade",
       "Smoke of Deceit"
     ]
@@ -2212,29 +2218,28 @@
       "Boots of Speed",
       "Tranquil Boots",
       "Urn of Shadows",
-      "Staff of Wizardry",
-      "Bracer"
+      "Staff of Wizardry"
     ],
     "late_game_items": [
       "Blink Dagger",
       "Force Staff",
       "Eul's Scepter of Divinity",
-      "Glimmer Cape",
+      "Consecrated Wraps",
       "Solar Crest"
     ],
     "mid_game_items": [
       "Essence Distiller",
       "Staff of Wizardry",
-      "Blink Dagger",
-      "Force Staff",
-      "Pavise"
+      "Vitality Booster",
+      "Consecrated Wraps",
+      "Blink Dagger"
     ],
     "start_game_items": [
-      "Observer and Sentry Wards",
       "Iron Branch",
+      "Observer and Sentry Wards",
       "Tango",
       "Blood Grenade",
-      "Smoke of Deceit"
+      "Faerie Fire"
     ]
   },
   "52": {
@@ -2253,9 +2258,9 @@
       "Mystic Staff"
     ],
     "mid_game_items": [
-      "Kaya",
       "Ogre Axe",
       "Staff of Wizardry",
+      "Kaya",
       "Blink Dagger",
       "Sange"
     ],
@@ -2272,29 +2277,29 @@
       "Boots of Speed",
       "Power Treads",
       "Javelin",
-      "Mithril Hammer",
-      "Urn of Shadows"
+      "Urn of Shadows",
+      "Mithril Hammer"
     ],
     "late_game_items": [
       "Demon Edge",
       "Hyperstone",
-      "Daedalus",
       "Reaver",
+      "Daedalus",
       "Satanic"
     ],
     "mid_game_items": [
       "Mithril Hammer",
       "Blade of Alacrity",
       "Hyperstone",
-      "Mjollnir",
-      "Maelstrom"
+      "Maelstrom",
+      "Mjollnir"
     ],
     "start_game_items": [
       "Iron Branch",
       "Circlet",
       "Faerie Fire",
       "Tango",
-      "Magic Wand"
+      "Observer Ward"
     ]
   },
   "54": {
@@ -2310,7 +2315,7 @@
       "Skull Basher",
       "Hyperstone",
       "Sange",
-      "Manta Style"
+      "Demon Edge"
     ],
     "mid_game_items": [
       "Sacred Relic",
@@ -2340,21 +2345,21 @@
       "Soul Booster",
       "Blink Dagger",
       "Mystic Staff",
-      "Crella's Crozier"
+      "Aghanim's Scepter"
     ],
     "mid_game_items": [
       "Platemail",
       "Shiva's Guard",
-      "Aghanim's Shard",
       "Blink Dagger",
+      "Aghanim's Shard",
       "Ogre Axe"
     ],
     "start_game_items": [
       "Iron Branch",
-      "Tango",
       "Circlet",
-      "Sage's Mask",
-      "Mantle of Intelligence"
+      "Tango",
+      "Mantle of Intelligence",
+      "Sage's Mask"
     ]
   },
   "56": {
@@ -2375,13 +2380,13 @@
     "mid_game_items": [
       "Mithril Hammer",
       "Blade of Alacrity",
-      "Desolator",
       "Aghanim's Shard",
+      "Desolator",
       "Dragon Lance"
     ],
     "start_game_items": [
-      "Faerie Fire",
       "Iron Branch",
+      "Faerie Fire",
       "Magic Wand",
       "Tango",
       "Circlet"
@@ -2398,16 +2403,16 @@
     "late_game_items": [
       "Black King Bar",
       "Blink Dagger",
-      "Aghanim's Scepter",
       "Soul Booster",
+      "Aghanim's Scepter",
       "Octarine Core"
     ],
     "mid_game_items": [
       "Ogre Axe",
       "Echo Sabre",
       "Broadsword",
-      "Diadem",
-      "Harpoon"
+      "Harpoon",
+      "Diadem"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -2420,30 +2425,30 @@
   "58": {
     "early_game_items": [
       "Boots of Speed",
-      "Urn of Shadows",
-      "Power Treads",
+      "Bloodslinger",
       "Point Booster",
-      "Ogre Axe"
+      "Power Treads",
+      "Bracer"
     ],
     "late_game_items": [
+      "Dragon Lance",
       "Hurricane Pike",
       "Force Staff",
       "Aghanim's Scepter",
-      "Blink Dagger",
-      "Hyperstone"
+      "Black King Bar"
     ],
     "mid_game_items": [
       "Staff of Wizardry",
-      "Drum of Endurance",
-      "Blade of Alacrity",
       "Ogre Axe",
-      "Power Treads"
+      "Blade of Alacrity",
+      "Point Booster",
+      "Drum of Endurance"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
-      "Faerie Fire",
       "Observer and Sentry Wards",
+      "Faerie Fire",
       "Blood Grenade"
     ]
   },
@@ -2460,14 +2465,14 @@
       "Reaver",
       "Satanic",
       "Black King Bar",
-      "Blink Dagger"
+      "Heart of Tarrasque"
     ],
     "mid_game_items": [
       "Ogre Axe",
-      "Mithril Hammer",
       "Blade of Alacrity",
+      "Mithril Hammer",
       "Black King Bar",
-      "Blink Dagger"
+      "Dragon Lance"
     ],
     "start_game_items": [
       "Gauntlets of Strength",
@@ -2517,24 +2522,24 @@
     ],
     "late_game_items": [
       "Black King Bar",
-      "Nullifier",
       "Sacred Relic",
-      "Hyperstone",
-      "Skull Basher"
+      "Nullifier",
+      "Skull Basher",
+      "Hyperstone"
     ],
     "mid_game_items": [
       "Blink Dagger",
       "Ogre Axe",
       "Mithril Hammer",
       "Aghanim's Shard",
-      "Drum of Endurance"
+      "Black King Bar"
     ],
     "start_game_items": [
       "Gauntlets of Strength",
       "Iron Branch",
       "Tango",
-      "Circlet",
-      "Magic Stick"
+      "Magic Stick",
+      "Circlet"
     ]
   },
   "61": {
@@ -2572,22 +2577,21 @@
       "Tranquil Boots",
       "Boots of Speed",
       "Urn of Shadows",
-      "Void Stone",
-      "Bottle"
+      "Bloodslinger"
     ],
     "late_game_items": [
       "Force Staff",
       "Eul's Scepter of Divinity",
-      "Mystic Staff",
-      "Blink Dagger",
-      "Vladmir's Offering"
+      "Consecrated Wraps",
+      "Vladmir's Offering",
+      "Mystic Staff"
     ],
     "mid_game_items": [
       "Staff of Wizardry",
       "Essence Distiller",
       "Eul's Scepter of Divinity",
-      "Force Staff",
-      "Drum of Endurance"
+      "Drum of Endurance",
+      "Vitality Booster"
     ],
     "start_game_items": [
       "Observer and Sentry Wards",
@@ -2608,22 +2612,22 @@
     "late_game_items": [
       "Demon Edge",
       "Crystalys",
-      "Daedalus",
       "Black King Bar",
+      "Daedalus",
       "Ultimate Orb"
     ],
     "mid_game_items": [
       "Mithril Hammer",
-      "Aghanim's Shard",
       "Blade of Alacrity",
+      "Aghanim's Shard",
       "Desolator",
       "Dragon Lance"
     ],
     "start_game_items": [
       "Iron Branch",
+      "Circlet",
       "Tango",
       "Faerie Fire",
-      "Circlet",
       "Magic Stick"
     ]
   },
@@ -2632,19 +2636,19 @@
       "Boots of Speed",
       "Arcane Boots",
       "Null Talisman",
-      "Urn of Shadows",
-      "Tranquil Boots"
+      "Bloodslinger",
+      "Javelin"
     ],
     "late_game_items": [
       "Aghanim's Scepter",
       "Force Staff",
       "Aether Lens",
-      "Blink Dagger",
-      "Glimmer Cape"
+      "Eul's Scepter of Divinity",
+      "Blink Dagger"
     ],
     "mid_game_items": [
-      "Arcane Boots",
       "Staff of Wizardry",
+      "Arcane Boots",
       "Force Staff",
       "Eul's Scepter of Divinity",
       "Glimmer Cape"
@@ -2654,36 +2658,36 @@
       "Tango",
       "Blood Grenade",
       "Faerie Fire",
-      "Observer and Sentry Wards"
+      "Sentry Ward"
     ]
   },
   "65": {
     "early_game_items": [
       "Boots of Speed",
       "Tranquil Boots",
-      "Drum of Endurance",
-      "Bracer",
-      "Null Talisman"
+      "Null Talisman",
+      "Bottle",
+      "Drum of Endurance"
     ],
     "late_game_items": [
-      "Aghanim's Scepter",
-      "Force Staff",
       "Black King Bar",
-      "Shiva's Guard",
-      "Soul Booster"
+      "Force Staff",
+      "Aghanim's Scepter",
+      "Soul Booster",
+      "Ultimate Orb"
     ],
     "mid_game_items": [
       "Blink Dagger",
       "Ogre Axe",
       "Mithril Hammer",
-      "Black King Bar",
-      "Staff of Wizardry"
+      "Staff of Wizardry",
+      "Black King Bar"
     ],
     "start_game_items": [
       "Iron Branch",
-      "Faerie Fire",
       "Tango",
       "Circlet",
+      "Faerie Fire",
       "Observer and Sentry Wards"
     ]
   },
@@ -2730,7 +2734,7 @@
       "Eye of Skadi",
       "Manta Style",
       "Skull Basher",
-      "Sange"
+      "Black King Bar"
     ],
     "mid_game_items": [
       "Sacred Relic",
@@ -2744,66 +2748,66 @@
       "Quelling Blade",
       "Magic Stick",
       "Tango",
-      "Faerie Fire"
+      "Circlet"
     ]
   },
   "68": {
     "early_game_items": [
       "Boots of Speed",
+      "Bloodslinger",
       "Arcane Boots",
       "Tranquil Boots",
-      "Urn of Shadows",
-      "Chainmail"
+      "Urn of Shadows"
     ],
     "late_game_items": [
       "Blink Dagger",
       "Glimmer Cape",
       "Force Staff",
-      "Mystic Staff",
+      "Solar Crest",
       "Aeon Disk"
     ],
     "mid_game_items": [
       "Arcane Boots",
+      "Aghanim's Shard",
       "Staff of Wizardry",
       "Glimmer Cape",
-      "Aghanim's Shard",
-      "Vitality Booster"
+      "Pavise"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
       "Blood Grenade",
       "Observer and Sentry Wards",
-      "Faerie Fire"
+      "Smoke of Deceit"
     ]
   },
   "69": {
     "early_game_items": [
-      "Chainmail",
       "Boots of Speed",
+      "Chainmail",
       "Phase Boots",
       "Bracer",
       "Soul Ring"
     ],
     "late_game_items": [
       "Shiva's Guard",
-      "Black King Bar",
-      "Aghanim's Scepter",
       "Reaver",
+      "Aghanim's Scepter",
+      "Black King Bar",
       "Overwhelming Blink"
     ],
     "mid_game_items": [
       "Blink Dagger",
       "Ogre Axe",
-      "Aghanim's Shard",
       "Mithril Hammer",
+      "Aghanim's Shard",
       "Drum of Endurance"
     ],
     "start_game_items": [
       "Gauntlets of Strength",
       "Iron Branch",
-      "Circlet",
       "Tango",
+      "Circlet",
       "Magic Stick"
     ]
   },
@@ -2817,24 +2821,24 @@
     ],
     "late_game_items": [
       "Black King Bar",
-      "Yasha and Kaya",
-      "Yasha",
       "Refresher Orb",
-      "Soul Booster"
+      "Aghanim's Scepter",
+      "Soul Booster",
+      "Octarine Core"
     ],
     "mid_game_items": [
-      "Aghanim's Shard",
       "Blink Dagger",
+      "Ogre Axe",
       "Staff of Wizardry",
-      "Kaya",
+      "Aghanim's Shard",
       "Blade of Alacrity"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
       "Observer Ward",
-      "Faerie Fire",
-      "Enchanted Mango"
+      "Enchanted Mango",
+      "Faerie Fire"
     ]
   },
   "70": {
@@ -2846,10 +2850,10 @@
       "Void Stone"
     ],
     "late_game_items": [
-      "Sange",
       "Abyssal Blade",
-      "Skull Basher",
       "Eaglesong",
+      "Sange",
+      "Skull Basher",
       "Demon Edge"
     ],
     "mid_game_items": [
@@ -2862,8 +2866,8 @@
     "start_game_items": [
       "Iron Branch",
       "Tango",
-      "Faerie Fire",
       "Quelling Blade",
+      "Faerie Fire",
       "Magic Stick"
     ]
   },
@@ -2880,12 +2884,12 @@
       "Black King Bar",
       "Eul's Scepter of Divinity",
       "Kaya",
-      "Yasha"
+      "Consecrated Wraps"
     ],
     "mid_game_items": [
       "Phase Boots",
-      "Blitz Knuckles",
       "Drum of Endurance",
+      "Blitz Knuckles",
       "Claymore",
       "Shadow Blade"
     ],
@@ -2900,8 +2904,8 @@
   "72": {
     "early_game_items": [
       "Boots of Speed",
-      "Falcon Blade",
       "Power Treads",
+      "Falcon Blade",
       "Blade of Alacrity",
       "Wraith Band"
     ],
@@ -2909,15 +2913,15 @@
       "Demon Edge",
       "Daedalus",
       "Reaver",
-      "Satanic",
-      "Blink Dagger"
+      "Blink Dagger",
+      "Crystalys"
     ],
     "mid_game_items": [
       "Blade of Alacrity",
       "Aghanim's Shard",
       "Ogre Axe",
       "Staff of Wizardry",
-      "Dragon Lance"
+      "Diadem"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -2933,7 +2937,7 @@
       "Soul Ring",
       "Chainmail",
       "Phase Boots",
-      "Power Treads"
+      "Sacred Relic"
     ],
     "late_game_items": [
       "Aghanim's Scepter",
@@ -2967,8 +2971,8 @@
     ],
     "late_game_items": [
       "Octarine Core",
-      "Shiva's Guard",
       "Soul Booster",
+      "Shiva's Guard",
       "Mystic Staff",
       "Scythe of Vyse"
     ],
@@ -2976,29 +2980,29 @@
       "Boots of Travel",
       "Ogre Axe",
       "Mithril Hammer",
-      "Black King Bar",
-      "Meteor Hammer"
+      "Meteor Hammer",
+      "Black King Bar"
     ],
     "start_game_items": [
       "Iron Branch",
       "Circlet",
       "Faerie Fire",
-      "Tango",
-      "Observer Ward"
+      "Observer Ward",
+      "Tango"
     ]
   },
   "75": {
     "early_game_items": [
       "Boots of Speed",
       "Null Talisman",
-      "Arcane Boots",
       "Power Treads",
-      "Urn of Shadows"
+      "Urn of Shadows",
+      "Arcane Boots"
     ],
     "late_game_items": [
       "Refresher Orb",
-      "Glimmer Cape",
       "Force Staff",
+      "Glimmer Cape",
       "Aghanim's Scepter",
       "Solar Crest"
     ],
@@ -3013,8 +3017,8 @@
       "Iron Branch",
       "Tango",
       "Blood Grenade",
-      "Faerie Fire",
-      "Observer and Sentry Wards"
+      "Observer and Sentry Wards",
+      "Faerie Fire"
     ]
   },
   "76": {
@@ -3022,48 +3026,50 @@
       "Null Talisman",
       "Boots of Speed",
       "Power Treads",
-      "Staff of Wizardry",
-      "Kaya"
+      "Blitz Knuckles",
+      "Staff of Wizardry"
     ],
     "late_game_items": [
       "Mystic Staff",
-      "Hurricane Pike",
       "Scythe of Vyse",
       "Black King Bar",
-      "Aghanim's Scepter"
+      "Hurricane Pike",
+      "Dragon Lance"
     ],
     "mid_game_items": [
       "Staff of Wizardry",
       "Blink Dagger",
-      "Force Staff",
       "Blade of Alacrity",
+      "Force Staff",
       "Witch Blade"
     ],
     "start_game_items": [
       "Iron Branch",
       "Circlet",
-      "Observer Ward",
       "Tango",
-      "Faerie Fire"
+      "Faerie Fire",
+      "Observer Ward"
     ]
   },
   "77": {
     "early_game_items": [
       "Helm of Iron Will",
       "Helm of the Dominator",
-      "Boots of Speed"
+      "Wraith Band",
+      "Boots of Speed",
+      "Power Treads"
     ],
     "late_game_items": [
       "Black King Bar",
-      "Nullifier",
-      "Sacred Relic",
       "Aghanim's Scepter",
-      "Blink Dagger"
+      "Sacred Relic",
+      "Blink Dagger",
+      "Nullifier"
     ],
     "mid_game_items": [
+      "Aghanim's Shard",
       "Ultimate Orb",
       "Helm of the Overlord",
-      "Aghanim's Shard",
       "Hyperstone",
       "Platemail"
     ],
@@ -3078,17 +3084,17 @@
   "78": {
     "early_game_items": [
       "Boots of Speed",
-      "Bracer",
       "Chainmail",
       "Phase Boots",
+      "Bracer",
       "Urn of Shadows"
     ],
     "late_game_items": [
       "Hyperstone",
       "Assault Cuirass",
-      "Black King Bar",
+      "Refresher Orb",
       "Blink Dagger",
-      "Refresher Orb"
+      "Black King Bar"
     ],
     "mid_game_items": [
       "Ogre Axe",
@@ -3101,8 +3107,8 @@
       "Iron Branch",
       "Circlet",
       "Tango",
-      "Gauntlets of Strength",
-      "Faerie Fire"
+      "Faerie Fire",
+      "Gauntlets of Strength"
     ]
   },
   "79": {
@@ -3110,6 +3116,7 @@
       "Boots of Speed",
       "Urn of Shadows",
       "Tranquil Boots",
+      "Bloodslinger",
       "Arcane Boots"
     ],
     "late_game_items": [
@@ -3123,15 +3130,15 @@
       "Arcane Boots",
       "Blink Dagger",
       "Aghanim's Shard",
-      "Glimmer Cape",
-      "Essence Distiller"
+      "Essence Distiller",
+      "Pavise"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
       "Blood Grenade",
-      "Faerie Fire",
-      "Observer and Sentry Wards"
+      "Observer and Sentry Wards",
+      "Faerie Fire"
     ]
   },
   "8": {
@@ -3158,8 +3165,8 @@
     ],
     "start_game_items": [
       "Iron Branch",
-      "Quelling Blade",
       "Tango",
+      "Quelling Blade",
       "Magic Stick",
       "Faerie Fire"
     ]
@@ -3170,44 +3177,44 @@
       "Power Treads",
       "Javelin",
       "Mithril Hammer",
-      "Maelstrom"
+      "Orb of Corrosion"
     ],
     "late_game_items": [
-      "Demon Edge",
       "Black King Bar",
+      "Demon Edge",
       "Eaglesong",
       "Silver Edge",
-      "Butterfly"
+      "Shadow Blade"
     ],
     "mid_game_items": [
       "Blade of Alacrity",
       "Ogre Axe",
-      "Staff of Wizardry",
       "Hyperstone",
-      "Mjollnir"
+      "Mjollnir",
+      "Staff of Wizardry"
     ],
     "start_game_items": [
       "Iron Branch",
       "Faerie Fire",
       "Orb of Blight",
-      "Tango",
-      "Quelling Blade"
+      "Quelling Blade",
+      "Tango"
     ]
   },
   "81": {
     "early_game_items": [
       "Boots of Speed",
       "Power Treads",
-      "Bracer",
       "Helm of Iron Will",
-      "Armlet of Mordiggian"
+      "Bracer",
+      "Wraith Band"
     ],
     "late_game_items": [
       "Reaver",
+      "Ultimate Orb",
       "Heart of Tarrasque",
       "Bloodthorn",
-      "Blink Dagger",
-      "Ultimate Orb"
+      "Black King Bar"
     ],
     "mid_game_items": [
       "Armlet of Mordiggian",
@@ -3220,8 +3227,8 @@
       "Iron Branch",
       "Gauntlets of Strength",
       "Tango",
-      "Quelling Blade",
-      "Magic Stick"
+      "Magic Stick",
+      "Quelling Blade"
     ]
   },
   "82": {
@@ -3288,9 +3295,9 @@
     "early_game_items": [
       "Boots of Speed",
       "Soul Ring",
+      "Bracer",
       "Arcane Boots",
-      "Hand of Midas",
-      "Bracer"
+      "Hand of Midas"
     ],
     "late_game_items": [
       "Glimmer Cape",
@@ -3310,15 +3317,15 @@
       "Gauntlets of Strength",
       "Tango",
       "Iron Branch",
-      "Observer and Sentry Wards",
-      "Blood Grenade"
+      "Blood Grenade",
+      "Observer and Sentry Wards"
     ]
   },
   "85": {
     "early_game_items": [
       "Boots of Speed",
-      "Chainmail",
       "Soul Ring",
+      "Chainmail",
       "Phase Boots",
       "Bracer"
     ],
@@ -3327,21 +3334,21 @@
       "Black King Bar",
       "Aghanim's Scepter",
       "Soul Booster",
-      "Force Staff"
+      "Reaver"
     ],
     "mid_game_items": [
       "Aghanim's Shard",
       "Blink Dagger",
       "Vitality Booster",
       "Point Booster",
-      "Arcane Boots"
+      "Soul Booster"
     ],
     "start_game_items": [
       "Iron Branch",
       "Enchanted Mango",
       "Tango",
-      "Observer and Sentry Wards",
-      "Blood Grenade"
+      "Gauntlets of Strength",
+      "Observer and Sentry Wards"
     ]
   },
   "86": {
@@ -3349,22 +3356,22 @@
       "Boots of Speed",
       "Urn of Shadows",
       "Arcane Boots",
-      "Bottle",
-      "Chainmail"
+      "Tranquil Boots",
+      "Bottle"
     ],
     "late_game_items": [
       "Blink Dagger",
-      "Aghanim's Scepter",
       "Aether Lens",
-      "Eul's Scepter of Divinity",
-      "Aeon Disk"
+      "Aghanim's Scepter",
+      "Aeon Disk",
+      "Consecrated Wraps"
     ],
     "mid_game_items": [
       "Essence Distiller",
+      "Aghanim's Shard",
       "Blink Dagger",
       "Arcane Boots",
-      "Aghanim's Shard",
-      "Staff of Wizardry"
+      "Vitality Booster"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -3378,9 +3385,9 @@
     "early_game_items": [
       "Boots of Speed",
       "Arcane Boots",
-      "Urn of Shadows",
-      "Tranquil Boots",
-      "Null Talisman"
+      "Bloodslinger",
+      "Null Talisman",
+      "Urn of Shadows"
     ],
     "late_game_items": [
       "Aghanim's Scepter",
@@ -3392,8 +3399,8 @@
     "mid_game_items": [
       "Arcane Boots",
       "Blink Dagger",
-      "Glimmer Cape",
       "Pavise",
+      "Staff of Wizardry",
       "Ghost Scepter"
     ],
     "start_game_items": [
@@ -3401,7 +3408,7 @@
       "Tango",
       "Blood Grenade",
       "Observer and Sentry Wards",
-      "Faerie Fire"
+      "Smoke of Deceit"
     ]
   },
   "88": {
@@ -3415,16 +3422,16 @@
     "late_game_items": [
       "Blink Dagger",
       "Eul's Scepter of Divinity",
-      "Aeon Disk",
       "Aghanim's Scepter",
-      "Force Staff"
+      "Aeon Disk",
+      "Consecrated Wraps"
     ],
     "mid_game_items": [
-      "Blink Dagger",
+      "Vitality Booster",
       "Essence Distiller",
+      "Consecrated Wraps",
       "Staff of Wizardry",
-      "Arcane Boots",
-      "Eul's Scepter of Divinity"
+      "Blink Dagger"
     ],
     "start_game_items": [
       "Iron Branch",
@@ -3437,8 +3444,8 @@
   "89": {
     "early_game_items": [
       "Boots of Speed",
-      "Wraith Band",
       "Power Treads",
+      "Wraith Band",
       "Blade of Alacrity",
       "Yasha"
     ],
@@ -3468,29 +3475,29 @@
     "early_game_items": [
       "Boots of Speed",
       "Urn of Shadows",
-      "Tranquil Boots",
       "Arcane Boots",
-      "Chainmail"
+      "Tranquil Boots",
+      "Bloodslinger"
     ],
     "late_game_items": [
       "Aghanim's Scepter",
       "Eul's Scepter of Divinity",
-      "Consecrated Wraps",
       "Force Staff",
-      "Blink Dagger"
+      "Blink Dagger",
+      "Mystic Staff"
     ],
     "mid_game_items": [
       "Staff of Wizardry",
       "Essence Distiller",
       "Arcane Boots",
       "Eul's Scepter of Divinity",
-      "Point Booster"
+      "Vitality Booster"
     ],
     "start_game_items": [
       "Iron Branch",
       "Tango",
-      "Blood Grenade",
       "Observer and Sentry Wards",
+      "Blood Grenade",
       "Faerie Fire"
     ]
   },
@@ -3510,18 +3517,18 @@
       "Aghanim's Scepter"
     ],
     "mid_game_items": [
-      "Staff of Wizardry",
       "Boots of Travel",
       "Point Booster",
       "Vitality Booster",
-      "Holy Locket"
+      "Staff of Wizardry",
+      "Soul Booster"
     ],
     "start_game_items": [
       "Iron Branch",
-      "Tango",
       "Circlet",
+      "Tango",
       "Faerie Fire",
-      "Observer and Sentry Wards"
+      "Observer Ward"
     ]
   },
   "91": {
@@ -3529,21 +3536,21 @@
       "Helm of Iron Will",
       "Helm of the Dominator",
       "Soul Ring",
-      "Staff of Wizardry",
-      "Bottle"
+      "Null Talisman",
+      "Staff of Wizardry"
     ],
     "late_game_items": [
       "Hyperstone",
-      "Reaver",
       "Shiva's Guard",
+      "Reaver",
       "Mjollnir",
-      "Satanic"
+      "Maelstrom"
     ],
     "mid_game_items": [
       "Ogre Axe",
-      "Mithril Hammer",
       "Blade of Alacrity",
       "Aghanim's Scepter",
+      "Mithril Hammer",
       "Point Booster"
     ],
     "start_game_items": [
@@ -3590,28 +3597,28 @@
       "Power Treads",
       "Blade of Alacrity",
       "Soul Ring",
-      "Bracer"
+      "Wraith Band"
     ],
     "late_game_items": [
       "Ultimate Orb",
-      "Black King Bar",
       "Eaglesong",
+      "Black King Bar",
       "Disperser",
-      "Eye of Skadi"
+      "Aghanim's Scepter"
     ],
     "mid_game_items": [
       "Blade of Alacrity",
       "Diffusal Blade",
       "Ogre Axe",
-      "Point Booster",
-      "Staff of Wizardry"
+      "Staff of Wizardry",
+      "Point Booster"
     ],
     "start_game_items": [
       "Iron Branch",
       "Circlet",
       "Faerie Fire",
       "Tango",
-      "Quelling Blade"
+      "Magic Stick"
     ]
   },
   "94": {
@@ -3650,7 +3657,7 @@
       "Power Treads",
       "Ring of Health",
       "Void Stone",
-      "Broadsword"
+      "Perseverance"
     ],
     "late_game_items": [
       "Black King Bar",
@@ -3686,8 +3693,8 @@
       "Black King Bar",
       "Shiva's Guard",
       "Aghanim's Scepter",
-      "Heart of Tarrasque",
-      "Reaver"
+      "Reaver",
+      "Heart of Tarrasque"
     ],
     "mid_game_items": [
       "Ring of Tarrasque",
@@ -3708,46 +3715,46 @@
     "early_game_items": [
       "Boots of Speed",
       "Power Treads",
-      "Bracer",
       "Wraith Band",
-      "Bottle"
+      "Bracer",
+      "Morbid Mask"
     ],
     "late_game_items": [
       "Black King Bar",
-      "Harpoon",
+      "Ultimate Orb",
       "Refresher Orb",
-      "Shadow Blade",
-      "Ultimate Orb"
+      "Harpoon",
+      "Linken's Sphere"
     ],
     "mid_game_items": [
       "Ogre Axe",
       "Blink Dagger",
-      "Broadsword",
-      "Echo Sabre",
-      "Mithril Hammer"
+      "Mithril Hammer",
+      "Black King Bar",
+      "Blade of Alacrity"
     ],
     "start_game_items": [
       "Iron Branch",
       "Circlet",
       "Tango",
-      "Gauntlets of Strength",
-      "Quelling Blade"
+      "Observer Ward",
+      "Faerie Fire"
     ]
   },
   "98": {
     "early_game_items": [
       "Boots of Speed",
       "Soul Ring",
-      "Bracer",
       "Chainmail",
+      "Bracer",
       "Phase Boots"
     ],
     "late_game_items": [
       "Reaver",
       "Shiva's Guard",
       "Heart of Tarrasque",
-      "Black King Bar",
-      "Blink Dagger"
+      "Blink Dagger",
+      "Mystic Staff"
     ],
     "mid_game_items": [
       "Ogre Axe",
@@ -3761,7 +3768,7 @@
       "Gauntlets of Strength",
       "Tango",
       "Circlet",
-      "Quelling Blade"
+      "Magic Stick"
     ]
   },
   "99": {
@@ -3769,22 +3776,22 @@
       "Boots of Speed",
       "Bracer",
       "Power Treads",
-      "Ring of Health",
-      "Soul Ring"
+      "Soul Ring",
+      "Ring of Health"
     ],
     "late_game_items": [
-      "Reaver",
       "Heart of Tarrasque",
-      "Sange and Yasha",
       "Black King Bar",
-      "Yasha"
+      "Reaver",
+      "Sange",
+      "Sange and Yasha"
     ],
     "mid_game_items": [
       "Aghanim's Shard",
       "Ogre Axe",
-      "Platemail",
       "Blade of Alacrity",
-      "Sange"
+      "Sange",
+      "Platemail"
     ],
     "start_game_items": [
       "Iron Branch",

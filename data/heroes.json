@@ -1744,7 +1744,7 @@
     ]
   },
   "82": {
-    "attribute": "agi",
+    "attribute": "all",
     "icon": "/apps/dota2/images/dota_react/heroes/icons/meepo.png?",
     "id": 82,
     "img": "/apps/dota2/images/dota_react/heroes/meepo.png?",

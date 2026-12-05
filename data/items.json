@@ -1,6 +1,6 @@
 {
   "abyssal_blade": {
-    "cost": 6250,
+    "cost": 6150,
     "icon": "/apps/dota2/images/dota_react/items/abyssal_blade.png?t=1593393829403",
     "id": 208,
     "localized_name": "Abyssal Blade",
@@ -27,7 +27,7 @@
     "tier": "mid"
   },
   "aether_lens": {
-    "cost": 2275,
+    "cost": 2100,
     "icon": "/apps/dota2/images/dota_react/items/aether_lens.png?t=1593393829403",
     "id": 232,
     "localized_name": "Aether Lens",
@@ -170,6 +170,15 @@
     "tags": [],
     "tier": "cheap"
   },
+  "balmhook": {
+    "cost": 0,
+    "icon": "/apps/dota2/images/dota_react/items/balmhook.png?t=1593393829403",
+    "id": 1917,
+    "localized_name": "Balmhook",
+    "name": "balmhook",
+    "tags": [],
+    "tier": "cheap"
+  },
   "basher": {
     "cost": 2875,
     "icon": "/apps/dota2/images/dota_react/items/basher.png?t=1593393829403",
@@ -187,6 +196,24 @@
     "name": "belt_of_strength",
     "tags": [],
     "tier": "cheap"
+  },
+  "berserkers_hood": {
+    "cost": 0,
+    "icon": "/apps/dota2/images/dota_react/items/berserkers_hood.png?t=1593393829403",
+    "id": 1881,
+    "localized_name": "Berserker's Hood",
+    "name": "berserkers_hood",
+    "tags": [],
+    "tier": "cheap"
+  },
+  "berserkers_sabatons": {
+    "cost": 5950,
+    "icon": "/apps/dota2/images/dota_react/items/berserkers_sabatons.png?t=1593393829403",
+    "id": 1953,
+    "localized_name": "Sabatons of Mordiggian",
+    "name": "berserkers_sabatons",
+    "tags": [],
+    "tier": "luxury"
   },
   "bfury": {
     "cost": 3900,
@@ -225,7 +252,7 @@
     "tier": "cheap"
   },
   "blade_mail": {
-    "cost": 2400,
+    "cost": 2350,
     "icon": "/apps/dota2/images/dota_react/items/blade_mail.png?t=1593393829403",
     "id": 127,
     "localized_name": "Blade Mail",
@@ -287,6 +314,15 @@
     "tags": [],
     "tier": "cheap"
   },
+  "bloodslinger": {
+    "cost": 925,
+    "icon": "/apps/dota2/images/dota_react/items/bloodslinger.png?t=1593393829403",
+    "id": 1942,
+    "localized_name": "Bloodslinger",
+    "name": "bloodslinger",
+    "tags": [],
+    "tier": "cheap"
+  },
   "bloodstone": {
     "cost": 4700,
     "icon": "/apps/dota2/images/dota_react/items/bloodstone.png?t=1593393829403",
@@ -297,7 +333,7 @@
     "tier": "luxury"
   },
   "bloodthorn": {
-    "cost": 6400,
+    "cost": 6250,
     "icon": "/apps/dota2/images/dota_react/items/bloodthorn.png?t=1593393829403",
     "id": 250,
     "localized_name": "Bloodthorn",
@@ -377,6 +413,15 @@
     "tags": [],
     "tier": "cheap"
   },
+  "brick": {
+    "cost": 0,
+    "icon": "/apps/dota2/images/dota_react/items/brick.png?t=1593393829403",
+    "id": 1916,
+    "localized_name": "Brick",
+    "name": "brick",
+    "tags": [],
+    "tier": "cheap"
+  },
   "broadsword": {
     "cost": 1000,
     "icon": "/apps/dota2/images/dota_react/items/broadsword.png?t=1593393829403",
@@ -414,11 +459,20 @@
     "tier": "cheap"
   },
   "butterfly": {
-    "cost": 5450,
+    "cost": 5000,
     "icon": "/apps/dota2/images/dota_react/items/butterfly.png?t=1593393829403",
     "id": 139,
     "localized_name": "Butterfly",
     "name": "butterfly",
+    "tags": [],
+    "tier": "luxury"
+  },
+  "caduceus": {
+    "cost": 5400,
+    "icon": "/apps/dota2/images/dota_react/items/caduceus.png?t=1593393829403",
+    "id": 1955,
+    "localized_name": "Caduceus",
+    "name": "caduceus",
     "tags": [],
     "tier": "luxury"
   },
@@ -491,6 +545,15 @@
     "id": 38,
     "localized_name": "Clarity",
     "name": "clarity",
+    "tags": [],
+    "tier": "cheap"
+  },
+  "claszian_timepiece": {
+    "cost": 0,
+    "icon": "/apps/dota2/images/dota_react/items/claszian_timepiece.png?t=1593393829403",
+    "id": 1884,
+    "localized_name": "Claszian Timepiece",
+    "name": "claszian_timepiece",
     "tags": [],
     "tier": "cheap"
   },
@@ -718,15 +781,6 @@
     "name": "desolator",
     "tags": [],
     "tier": "mid"
-  },
-  "desolator_2": {
-    "cost": 0,
-    "icon": "/apps/dota2/images/dota_react/items/desolator_2.png?t=1593393829403",
-    "id": 292,
-    "localized_name": "Stygian Desolator",
-    "name": "desolator_2",
-    "tags": [],
-    "tier": "cheap"
   },
   "devastator": {
     "cost": 5975,
@@ -1548,7 +1602,7 @@
     "tier": "cheap"
   },
   "guardian_greaves": {
-    "cost": 4450,
+    "cost": 4350,
     "icon": "/apps/dota2/images/dota_react/items/guardian_greaves.png?t=1593393829403",
     "id": 231,
     "localized_name": "Guardian Greaves",
@@ -1629,7 +1683,7 @@
     "tier": "luxury"
   },
   "heavens_halberd": {
-    "cost": 3300,
+    "cost": 2400,
     "icon": "/apps/dota2/images/dota_react/items/heavens_halberd.png?t=1593393829403",
     "id": 210,
     "localized_name": "Heaven's Halberd",
@@ -1663,6 +1717,15 @@
     "name": "helm_of_the_dominator",
     "tags": [],
     "tier": "mid"
+  },
+  "helm_of_the_hivemind": {
+    "cost": 0,
+    "icon": "/apps/dota2/images/dota_react/items/helm_of_the_hivemind.png?t=1593393829403",
+    "id": 1911,
+    "localized_name": "Helm of the Hivemind",
+    "name": "helm_of_the_hivemind",
+    "tags": [],
+    "tier": "cheap"
   },
   "helm_of_the_overlord": {
     "cost": 5650,
@@ -1706,6 +1769,24 @@
     "id": 312,
     "localized_name": "horizon",
     "name": "horizon",
+    "tags": [],
+    "tier": "cheap"
+  },
+  "horn_of_battle": {
+    "cost": 0,
+    "icon": "/apps/dota2/images/dota_react/items/horn_of_battle.png?t=1593393829403",
+    "id": 1950,
+    "localized_name": "Horn of Battle",
+    "name": "horn_of_battle",
+    "tags": [],
+    "tier": "cheap"
+  },
+  "horn_of_battle_greater": {
+    "cost": 0,
+    "icon": "/apps/dota2/images/dota_react/items/horn_of_battle_greater.png?t=1593393829403",
+    "id": 1951,
+    "localized_name": "Greater Horn of Battle",
+    "name": "horn_of_battle_greater",
     "tags": [],
     "tier": "cheap"
   },
@@ -1818,7 +1899,7 @@
     "tier": "cheap"
   },
   "kaya": {
-    "cost": 2100,
+    "cost": 2000,
     "icon": "/apps/dota2/images/dota_react/items/kaya.png?t=1593393829403",
     "id": 259,
     "localized_name": "Kaya",
@@ -1827,7 +1908,7 @@
     "tier": "mid"
   },
   "kaya_and_sange": {
-    "cost": 4200,
+    "cost": 4000,
     "icon": "/apps/dota2/images/dota_react/items/kaya_and_sange.png?t=1593393829403",
     "id": 273,
     "localized_name": "Kaya and Sange",
@@ -1971,7 +2052,7 @@
     "tier": "cheap"
   },
   "manta": {
-    "cost": 4650,
+    "cost": 4550,
     "icon": "/apps/dota2/images/dota_react/items/manta.png?t=1593393829403",
     "id": 147,
     "localized_name": "Manta Style",
@@ -1998,7 +2079,7 @@
     "tier": "cheap"
   },
   "mask_of_madness": {
-    "cost": 1900,
+    "cost": 1800,
     "icon": "/apps/dota2/images/dota_react/items/mask_of_madness.png?t=1593393829403",
     "id": 172,
     "localized_name": "Mask of Madness",
@@ -2043,7 +2124,7 @@
     "tier": "cheap"
   },
   "meteor_hammer": {
-    "cost": 2850,
+    "cost": 2750,
     "icon": "/apps/dota2/images/dota_react/items/meteor_hammer.png?t=1593393829403",
     "id": 223,
     "localized_name": "Meteor Hammer",
@@ -2169,7 +2250,7 @@
     "tier": "mid"
   },
   "necronomicon": {
-    "cost": 2050,
+    "cost": 2700,
     "icon": "/apps/dota2/images/dota_react/items/necronomicon.png?t=1593393829403",
     "id": 106,
     "localized_name": "Necronomicon",
@@ -2178,7 +2259,7 @@
     "tier": "mid"
   },
   "necronomicon_2": {
-    "cost": 3300,
+    "cost": 3950,
     "icon": "/apps/dota2/images/dota_react/items/necronomicon_2.png?t=1593393829403",
     "id": 193,
     "localized_name": "Necronomicon",
@@ -2187,7 +2268,7 @@
     "tier": "mid"
   },
   "necronomicon_3": {
-    "cost": 4550,
+    "cost": 5200,
     "icon": "/apps/dota2/images/dota_react/items/necronomicon_3.png?t=1593393829403",
     "id": 194,
     "localized_name": "Necronomicon",
@@ -2219,6 +2300,15 @@
     "id": 362,
     "localized_name": "Ninja Gear",
     "name": "ninja_gear",
+    "tags": [],
+    "tier": "cheap"
+  },
+  "nothl_sigil": {
+    "cost": 0,
+    "icon": "/apps/dota2/images/dota_react/items/nothl_sigil.png?t=1593393829403",
+    "id": 1883,
+    "localized_name": "Nothl Sigil",
+    "name": "nothl_sigil",
     "tags": [],
     "tier": "cheap"
   },
@@ -2322,7 +2412,7 @@
     "tier": "cheap"
   },
   "orb_of_corrosion": {
-    "cost": 1050,
+    "cost": 880,
     "icon": "/apps/dota2/images/dota_react/items/orb_of_corrosion.png?t=1593393829403",
     "id": 569,
     "localized_name": "Orb of Corrosion",
@@ -2421,7 +2511,7 @@
     "tier": "cheap"
   },
   "pavise": {
-    "cost": 1350,
+    "cost": 1250,
     "icon": "/apps/dota2/images/dota_react/items/pavise.png?t=1593393829403",
     "id": 1128,
     "localized_name": "Pavise",
@@ -2628,7 +2718,7 @@
     "tier": "cheap"
   },
   "quarterstaff": {
-    "cost": 875,
+    "cost": 900,
     "icon": "/apps/dota2/images/dota_react/items/quarterstaff.png?t=1593393829403",
     "id": 10,
     "localized_name": "Quarterstaff",
@@ -2718,7 +2808,7 @@
     "tier": "cheap"
   },
   "recipe_aether_lens": {
-    "cost": 775,
+    "cost": 600,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 233,
     "localized_name": "Aether Lens Recipe",
@@ -2780,6 +2870,15 @@
     "tags": [],
     "tier": "cheap"
   },
+  "recipe_berserkers_sabatons": {
+    "cost": 2000,
+    "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
+    "id": 1952,
+    "localized_name": "recipe_berserkers_sabatons",
+    "name": "recipe_berserkers_sabatons",
+    "tags": [],
+    "tier": "mid"
+  },
   "recipe_bfury": {
     "cost": 400,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
@@ -2799,7 +2898,7 @@
     "tier": "cheap"
   },
   "recipe_blade_mail": {
-    "cost": 450,
+    "cost": 400,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 126,
     "localized_name": "Blade Mail Recipe",
@@ -2807,8 +2906,17 @@
     "tags": [],
     "tier": "cheap"
   },
+  "recipe_bloodslinger": {
+    "cost": 420,
+    "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
+    "id": 1941,
+    "localized_name": "recipe_bloodslinger",
+    "name": "recipe_bloodslinger",
+    "tags": [],
+    "tier": "cheap"
+  },
   "recipe_bloodthorn": {
-    "cost": 600,
+    "cost": 1350,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 245,
     "localized_name": "Bloodthorn Recipe",
@@ -2834,6 +2942,15 @@
     "tags": [],
     "tier": "cheap"
   },
+  "recipe_caduceus": {
+    "cost": 600,
+    "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
+    "id": 1954,
+    "localized_name": "Caduceus Recipe",
+    "name": "recipe_caduceus",
+    "tags": [],
+    "tier": "cheap"
+  },
   "recipe_consecrated_wraps": {
     "cost": 700,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
@@ -2853,7 +2970,7 @@
     "tier": "cheap"
   },
   "recipe_crimson_guard": {
-    "cost": 1050,
+    "cost": 625,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 243,
     "localized_name": "Crimson Guard Recipe",
@@ -2916,7 +3033,7 @@
     "tier": "cheap"
   },
   "recipe_essence_distiller": {
-    "cost": 200,
+    "cost": 150,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 1851,
     "localized_name": "Essence Distiller Recipe",
@@ -2979,7 +3096,7 @@
     "tier": "cheap"
   },
   "recipe_guardian_greaves": {
-    "cost": 1175,
+    "cost": 1075,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 230,
     "localized_name": "Guardian Greaves Recipe",
@@ -3005,15 +3122,6 @@
     "tags": [],
     "tier": "cheap"
   },
-  "recipe_harpoon": {
-    "cost": 1000,
-    "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
-    "id": 1101,
-    "localized_name": "Harpoon Recipe",
-    "name": "recipe_harpoon",
-    "tags": [],
-    "tier": "cheap"
-  },
   "recipe_headdress": {
     "cost": 250,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
@@ -3033,7 +3141,7 @@
     "tier": "cheap"
   },
   "recipe_heavens_halberd": {
-    "cost": 350,
+    "cost": 425,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 209,
     "localized_name": "Heaven's Halberd Recipe",
@@ -3081,7 +3189,7 @@
     "cost": 1000,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 1857,
-    "localized_name": "recipe_hydras_breath",
+    "localized_name": "Hydra's Breath Recipe",
     "name": "recipe_hydras_breath",
     "tags": [],
     "tier": "cheap"
@@ -3096,7 +3204,7 @@
     "tier": "cheap"
   },
   "recipe_kaya": {
-    "cost": 650,
+    "cost": 550,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 258,
     "localized_name": "Kaya Recipe",
@@ -3119,6 +3227,15 @@
     "id": 221,
     "localized_name": "Lotus Orb Recipe",
     "name": "recipe_lotus_orb",
+    "tags": [],
+    "tier": "cheap"
+  },
+  "recipe_maelstrom": {
+    "cost": 900,
+    "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
+    "id": 165,
+    "localized_name": "Maelstrom Recipe",
+    "name": "recipe_maelstrom",
     "tags": [],
     "tier": "cheap"
   },
@@ -3222,7 +3339,7 @@
     "tier": "cheap"
   },
   "recipe_pavise": {
-    "cost": 675,
+    "cost": 575,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 1127,
     "localized_name": "Pavise Recipe",
@@ -3257,15 +3374,6 @@
     "tags": [],
     "tier": "cheap"
   },
-  "recipe_revenants_brooch": {
-    "cost": 650,
-    "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
-    "id": 910,
-    "localized_name": "Revenant's Brooch Recipe",
-    "name": "recipe_revenants_brooch",
-    "tags": [],
-    "tier": "cheap"
-  },
   "recipe_ring_of_basilius": {
     "cost": 250,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
@@ -3285,7 +3393,7 @@
     "tier": "cheap"
   },
   "recipe_sange": {
-    "cost": 650,
+    "cost": 550,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 161,
     "localized_name": "Sange Recipe",
@@ -3320,8 +3428,17 @@
     "tags": [],
     "tier": "cheap"
   },
+  "recipe_skypiercer": {
+    "cost": 300,
+    "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
+    "id": 1947,
+    "localized_name": "Skypiercer Recipe",
+    "name": "recipe_skypiercer",
+    "tags": [],
+    "tier": "cheap"
+  },
   "recipe_solar_crest": {
-    "cost": 500,
+    "cost": 600,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 227,
     "localized_name": "Solar Crest Recipe",
@@ -3342,7 +3459,7 @@
     "cost": 550,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 1715,
-    "localized_name": "recipe_specialists_array",
+    "localized_name": "Specialist's Array Recipe",
     "name": "recipe_specialists_array",
     "tags": [],
     "tier": "cheap"
@@ -3357,11 +3474,20 @@
     "tier": "cheap"
   },
   "recipe_spirit_vessel": {
-    "cost": 900,
+    "cost": 850,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 266,
     "localized_name": "Spirit Vessel Recipe",
     "name": "recipe_spirit_vessel",
+    "tags": [],
+    "tier": "cheap"
+  },
+  "recipe_starforge": {
+    "cost": 450,
+    "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
+    "id": 1945,
+    "localized_name": "Starforge Recipe",
+    "name": "recipe_starforge",
     "tags": [],
     "tier": "cheap"
   },
@@ -3402,7 +3528,7 @@
     "tier": "cheap"
   },
   "recipe_urn_of_shadows": {
-    "cost": 320,
+    "cost": 370,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 91,
     "localized_name": "Urn of Shadows Recipe",
@@ -3429,7 +3555,7 @@
     "tier": "cheap"
   },
   "recipe_witch_blade": {
-    "cost": 300,
+    "cost": 650,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 533,
     "localized_name": "Witch Blade Recipe",
@@ -3456,11 +3582,20 @@
     "tier": "cheap"
   },
   "recipe_yasha": {
-    "cost": 650,
+    "cost": 550,
     "icon": "/apps/dota2/images/dota_react/items/recipe.png?t=1593393829403",
     "id": 169,
     "localized_name": "Yasha Recipe",
     "name": "recipe_yasha",
+    "tags": [],
+    "tier": "cheap"
+  },
+  "red_ledger": {
+    "cost": 0,
+    "icon": "/apps/dota2/images/dota_react/items/red_ledger.png?t=1593393829403",
+    "id": 1880,
+    "localized_name": "Red Ledger",
+    "name": "red_ledger",
     "tags": [],
     "tier": "cheap"
   },
@@ -3501,7 +3636,7 @@
     "tier": "cheap"
   },
   "revenants_brooch": {
-    "cost": 3300,
+    "cost": 0,
     "icon": "/apps/dota2/images/dota_react/items/revenants_brooch.png?t=1593393829403",
     "id": 911,
     "localized_name": "Revenant's Brooch",
@@ -3580,6 +3715,15 @@
     "name": "rippers_lash",
     "tags": [],
     "tier": "cheap"
+  },
+  "ristuls_devotion": {
+    "cost": 3800,
+    "icon": "/apps/dota2/images/dota_react/items/ristuls_devotion.png?t=1593393829403",
+    "id": 1944,
+    "localized_name": "Ristul's Devotion",
+    "name": "ristuls_devotion",
+    "tags": [],
+    "tier": "mid"
   },
   "river_painter": {
     "cost": 0,
@@ -3699,7 +3843,7 @@
     "tier": "cheap"
   },
   "sange": {
-    "cost": 2100,
+    "cost": 2000,
     "icon": "/apps/dota2/images/dota_react/items/sange.png?t=1593393829403",
     "id": 162,
     "localized_name": "Sange",
@@ -3708,7 +3852,7 @@
     "tier": "mid"
   },
   "sange_and_yasha": {
-    "cost": 4200,
+    "cost": 4000,
     "icon": "/apps/dota2/images/dota_react/items/sange_and_yasha.png?t=1593393829403",
     "id": 154,
     "localized_name": "Sange and Yasha",
@@ -3821,6 +3965,15 @@
     "id": 160,
     "localized_name": "Eye of Skadi",
     "name": "skadi",
+    "tags": [],
+    "tier": "luxury"
+  },
+  "skypiercer": {
+    "cost": 6000,
+    "icon": "/apps/dota2/images/dota_react/items/skypiercer.png?t=1593393829403",
+    "id": 1948,
+    "localized_name": "Skypiercer",
+    "name": "skypiercer",
     "tags": [],
     "tier": "luxury"
   },
@@ -3968,6 +4121,24 @@
     "tags": [],
     "tier": "cheap"
   },
+  "starforge": {
+    "cost": 6000,
+    "icon": "/apps/dota2/images/dota_react/items/starforge.png?t=1593393829403",
+    "id": 1946,
+    "localized_name": "Starforge",
+    "name": "starforge",
+    "tags": [],
+    "tier": "luxury"
+  },
+  "stone_of_recall": {
+    "cost": 0,
+    "icon": "/apps/dota2/images/dota_react/items/stone_of_recall.png?t=1593393829403",
+    "id": 1949,
+    "localized_name": "Stone of Recall",
+    "name": "stone_of_recall",
+    "tags": [],
+    "tier": "cheap"
+  },
   "stonefeather_satchel": {
     "cost": 0,
     "icon": "/apps/dota2/images/dota_react/items/stonefeather_satchel.png?t=1593393829403",
@@ -3992,6 +4163,15 @@
     "id": 182,
     "localized_name": "Stout Shield",
     "name": "stout_shield",
+    "tags": [],
+    "tier": "cheap"
+  },
+  "stygian_desolator": {
+    "cost": 0,
+    "icon": "/apps/dota2/images/dota_react/items/stygian_desolator.png?t=1593393829403",
+    "id": 292,
+    "localized_name": "Stygian Desolator",
+    "name": "stygian_desolator",
     "tags": [],
     "tier": "cheap"
   },
@@ -4203,7 +4383,7 @@
     "tier": "cheap"
   },
   "trident": {
-    "cost": 6301,
+    "cost": 6001,
     "icon": "/apps/dota2/images/dota_react/items/trident.png?t=1593393829403",
     "id": 369,
     "localized_name": "Trident",
@@ -4284,7 +4464,7 @@
     "tier": "cheap"
   },
   "urn_of_shadows": {
-    "cost": 825,
+    "cost": 875,
     "icon": "/apps/dota2/images/dota_react/items/urn_of_shadows.png?t=1593393829403",
     "id": 92,
     "localized_name": "Urn of Shadows",
@@ -4325,6 +4505,15 @@
     "id": 190,
     "localized_name": "Veil of Discord",
     "name": "veil_of_discord",
+    "tags": [],
+    "tier": "cheap"
+  },
+  "vile_phial": {
+    "cost": 0,
+    "icon": "/apps/dota2/images/dota_react/items/vile_phial.png?t=1593393829403",
+    "id": 1882,
+    "localized_name": "Vile Phial",
+    "name": "vile_phial",
     "tags": [],
     "tier": "cheap"
   },
@@ -4491,7 +4680,7 @@
     "tier": "mid"
   },
   "yasha": {
-    "cost": 2100,
+    "cost": 2000,
     "icon": "/apps/dota2/images/dota_react/items/yasha.png?t=1593393829403",
     "id": 170,
     "localized_name": "Yasha",
@@ -4500,7 +4689,7 @@
     "tier": "mid"
   },
   "yasha_and_kaya": {
-    "cost": 4200,
+    "cost": 4000,
     "icon": "/apps/dota2/images/dota_react/items/yasha_and_kaya.png?t=1593393829403",
     "id": 277,
     "localized_name": "Yasha and Kaya",
