@@ -285,6 +285,9 @@ def build_hero_baseline_brackets(stats):
 
 ITEM_BUILD_PHASES = ["start_game_items", "early_game_items", "mid_game_items", "late_game_items"]
 ITEMS_PER_PHASE = 5
+# removed in 7.42, but dotaconstants still lists them and itemPopularity still
+# counts older matches where they were bought
+REMOVED_ITEMS = {"Javelin", "Khanda", "Helm of the Overlord"}
 
 
 def build_item_builds(hero_ids, items_by_id, delay=0.6):
@@ -308,8 +311,9 @@ def build_item_builds(hero_ids, items_by_id, delay=0.6):
         phases = {}
         for phase in ITEM_BUILD_PHASES:
             counts = data.get(phase, {})
-            ranked = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)[:ITEMS_PER_PHASE]
-            phases[phase] = [items_by_id[int(iid)] for iid, _ in ranked if int(iid) in items_by_id]
+            ranked = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)
+            names = [items_by_id[int(iid)] for iid, _ in ranked if int(iid) in items_by_id]
+            phases[phase] = [n for n in names if n not in REMOVED_ITEMS][:ITEMS_PER_PHASE]
         builds[str(hid)] = phases
         print(f"  item builds {i}/{total} (hero {hid})", end="\r")
         time.sleep(delay)

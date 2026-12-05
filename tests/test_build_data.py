@@ -114,4 +114,12 @@ cell = _aggregate_role_stats(hs, release)["1"]["1"]
 assert cell["games"] == 2000, "bucket older than the lookback is dropped"
 assert abs(cell["winrate"] - 0.5) < 1e-9, "since 60% (n=K) and broad 40% blend half and half"
 
+# --- curated item names must match items.json, or pills silently lose icons
+import json  # noqa: E402
+data_dir = os.path.join(os.path.dirname(__file__), "..", "data")
+load = lambda n: json.load(open(os.path.join(data_dir, n)))
+item_names = {i["localized_name"] for i in load("items.json").values()}
+upgrades = load("item_upgrades.json")
+assert set(upgrades) | set(upgrades.values()) <= item_names
+
 print("all build_data tests passed")

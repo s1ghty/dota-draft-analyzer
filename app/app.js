@@ -19,6 +19,7 @@ const DATA_FILES = {
   weights: "../data/weights.json",
   aliases: "../data/aliases.json",
   itemBuilds: "../data/item_builds.json",
+  itemUpgrades: "../data/item_upgrades.json",
   heroCounters: "../data/hero_specific_counters.json",
 };
 
@@ -759,6 +760,18 @@ function renderBuild() {
       <span class="build-items">${
         items.length ? items.map((name) => itemPillHtml(name)).join("") : `<span class="empty">no data</span>`
       }</span>`;
+    el.appendChild(row);
+  }
+  // new-patch upgrades of anything this hero already builds. Curated
+  // (data/item_upgrades.json): itemPopularity barely has them yet.
+  const built = new Set(BUILD_PHASES.flatMap(([key]) => build[key] || []));
+  const upgrades = Object.entries(data.itemUpgrades).filter(([base]) => built.has(base));
+  if (upgrades.length) {
+    const row = document.createElement("div");
+    row.className = "build-row";
+    row.innerHTML = `
+      <span class="build-phase-label">Upgrades</span>
+      <span class="build-items">${upgrades.map(([base, up]) => itemPillHtml(up, `upgrade of ${base}`)).join("")}</span>`;
     el.appendChild(row);
   }
 }

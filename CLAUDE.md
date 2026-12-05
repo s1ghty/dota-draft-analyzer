@@ -43,6 +43,9 @@ comment in `app/app.js` for the full reasoning).
   - `item_builds.json` — hero_id → start/early/mid/late item picks from
     OpenDota's real match data (`/heroes/{id}/itemPopularity`), not in
     SPEC.md's original scope. Powers the UI's "Suggested Build" panel.
+  - `item_upgrades.json` — hand-curated base item → new upgrade item, shown as
+    an "Upgrades" row under Suggested Build (match data barely has new items
+    for weeks after a patch).
   - `player_hero_stats.json` — the site-wide *default*: hero_id →
     {games, win} for whichever account `DOTA_ACCOUNT_ID` was set to when
     the pipeline last ran. Powers a small "you play this hero" score bonus

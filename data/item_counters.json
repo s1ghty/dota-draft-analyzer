@@ -3,7 +3,8 @@
     {"item": "Black King Bar", "tier": "mid"},
     {"item": "Lotus Orb", "tier": "mid"},
     {"item": "Force Staff", "tier": "cheap"},
-    {"item": "Glimmer Cape", "tier": "cheap"}
+    {"item": "Glimmer Cape", "tier": "cheap"},
+    {"item": "Caduceus", "tier": "luxury"}
   ],
   "silence": [
     {"item": "Black King Bar", "tier": "mid"}
@@ -14,6 +15,8 @@
   "physical-burst": [
     {"item": "Aeon Disk", "tier": "luxury"},
     {"item": "Ghost Scepter", "tier": "cheap"},
+    {"item": "Heaven's Halberd", "tier": "mid"},
+    {"item": "Skypiercer", "tier": "luxury"},
     {"item": "Armor items (Vanguard/Solar Crest)", "tier": "cheap"}
   ],
   "magic-burst": [
