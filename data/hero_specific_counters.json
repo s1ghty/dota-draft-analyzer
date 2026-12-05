@@ -557,7 +557,7 @@
     {
       "direction": "countered_by",
       "items": [],
-      "note": "His low armor and agility gain let stacked Burning Spears burn him down fast at any stage, Berserker's Blood grants attack speed, magic resistance, and regen as Huskar tanks the harass, and Life Break's gap-close, worse with an Aghanim's Inner Fire slow, denies an escape.",
+      "note": "His low armor and agility gain let stacked Burning Spears burn him down fast at any stage, Berserker's Blood grants attack speed, magic resistance, and regen as Huskar tanks the harass, and Life Break's gap-close, worse with an Inner Fire knockback, denies an escape.",
       "vs": "59"
     },
     {
@@ -1479,10 +1479,9 @@
     {
       "direction": "countered_by",
       "items": [
-        "Aghanim's Scepter",
         "Aghanim's Shard"
       ],
-      "note": "X Marks the Spot returns an escaping Fiend's Gate target, and Torrent/Ghostship/an Aghanim's Torrent Storm/a Shard Tidal Wave all excel at intercepting a Fiend's Gate arrival.",
+      "note": "X Marks the Spot returns an escaping Fiend's Gate target, and Torrent/Ghostship/a Shard Tidal Wave all excel at intercepting a Fiend's Gate arrival.",
       "vs": "23"
     },
     {
@@ -1628,12 +1627,10 @@
     {
       "direction": "countered_by",
       "items": [
-        "Aghanim's Scepter",
-        "Aghanim's Shard",
         "Black King Bar",
         "Manta Style"
       ],
-      "note": "An Aghanim's Poison Touch instantly kills his whole illusion set and hexes him outright, Shallow Grave saves a Sundered ally since he has no burst outside it, Shadow Wave damages him and illusions whenever Metamorphosis is down, and it pierces his Black King Bar.",
+      "note": "Shallow Grave saves a Sundered ally since he has no burst outside it, Shadow Wave damages him and illusions whenever Metamorphosis is down, and it pierces his Black King Bar.",
       "vs": "50"
     },
     {
@@ -1814,10 +1811,8 @@
     },
     {
       "direction": "countered_by",
-      "items": [
-        "Aghanim's Shard"
-      ],
-      "note": "Arc Lightning/Lightning Bolt burst him and his illusions fast, and an Aghanim's Static Field auto-hits his whole illusion set regardless of health.",
+      "items": [],
+      "note": "Arc Lightning/Lightning Bolt burst him and his illusions fast.",
       "vs": "22"
     },
     {
@@ -1864,10 +1859,9 @@
     {
       "direction": "countered_by",
       "items": [
-        "Aghanim's Scepter",
         "Black King Bar"
       ],
-      "note": "Sticky Bomb/Blast Off/Proximity Mines all bypass his armor to punish his low max health, Sticky Bomb is easy to land on a clumped illusion group, an Aghanim's Reactive Tazer disarms his whole illusion set even through Black King Bar, and Blast Off's stun denies a Sunder cast.",
+      "note": "Sticky Bomb/Blast Off/Proximity Mines all bypass his armor to punish his low max health, Sticky Bomb is easy to land on a clumped illusion group, Reactive Tazer disarms his whole illusion set even through Black King Bar, and Blast Off's stun denies a Sunder cast.",
       "vs": "105"
     },
     {
@@ -4710,7 +4704,6 @@
       "direction": "countered_by",
       "items": [
         "Aghanim's Scepter",
-        "Javelin",
         "Revenant's Brooch"
       ],
       "note": "Incapacitating Bite raises her miss chance until she buys true-strike items, Spawn Spiderlings' magic damage still hits her under Pierce the Veil, a common Revenant's Brooch attacks through it too, Spin Web's speed makes The Calling hard to land, and an Aghanim's Spinner's Snare roots and damages her if she steps on an invisible web line.",
@@ -4779,7 +4772,7 @@
         "Black King Bar",
         "Revenant's Brooch"
       ],
-      "note": "Lucent Beam harasses her in lane, her speed makes Dead Shot/The Calling hard to land, Pierce the Veil actually amplifies Lucent Beam/Eclipse's magic damage against herself, an Aghanim's Eclipse counter-initiates until she affords Black King Bar, an Aghanim's Shard Moon Glaives cuts her damage though it can't hit her physically under Pierce the Veil, and her natural Black King Bar/Revenant's Brooch both answer her kit directly.",
+      "note": "Lucent Beam harasses her in lane, her speed makes Dead Shot/The Calling hard to land, Pierce the Veil actually amplifies Lucent Beam/Eclipse's magic damage against herself, an Aghanim's Eclipse counter-initiates until she affords Black King Bar, and her natural Black King Bar/Revenant's Brooch both answer her kit directly.",
       "vs": "48"
     },
     {
@@ -4827,7 +4820,7 @@
         "Aghanim's Scepter",
         "Radiance"
       ],
-      "note": "Dispersion both blunts her attacks and reflects real damage back at her fragile health, an Aghanim's Shadow Step/Haunt let Spectre engage or escape a Pierce the Veil, and a common Radiance lets her fight back through it -- she also generally out-carries Muerta into the late game.",
+      "note": "Dispersion both blunts her attacks and reflects real damage back at her fragile health, Shadow Step/Haunt let Spectre engage or escape a Pierce the Veil, and a common Radiance lets her fight back through it -- she also generally out-carries Muerta into the late game.",
       "vs": "67"
     },
     {
@@ -6080,12 +6073,11 @@
     {
       "direction": "countered_by",
       "items": [
-        "Javelin",
         "Maelstrom",
         "Mjollnir",
         "Monkey King Bar"
       ],
-      "note": "Time Dilation neuters her low-cooldown kit, Time Walk denies a clean Shackleshot, Chronosphere is a reliable kill setup on her, and his usual Javelin-line items bypass Windrun's evasion.",
+      "note": "Time Dilation neuters her low-cooldown kit, Time Walk denies a clean Shackleshot, Chronosphere is a reliable kill setup on her, and his usual Maelstrom-line items bypass Windrun's evasion.",
       "vs": "41"
     },
     {
@@ -6204,11 +6196,10 @@
       "direction": "counters_enemy",
       "items": [
         "Bloodthorn",
-        "Javelin",
         "Maelstrom",
         "Monkey King Bar"
       ],
-      "note": "Blur is useless once she's carrying Javelin-line items, and only Stifling Dagger threatens her through Windrun -- she also tends to skip Monkey King Bar since her crits need attack damage.",
+      "note": "Blur is useless once she's carrying Maelstrom-line items, and only Stifling Dagger threatens her through Windrun -- she also tends to skip Monkey King Bar since her crits need attack damage.",
       "vs": "44"
     },
     {
@@ -6564,7 +6555,7 @@
         "Aghanim's Shard",
         "Linken's Sphere"
       ],
-      "note": "Rage blocks her whole kit outright (though a carry-Lina can partially punish around it), Aghanim's Open Wounds slows her hard, and Aghanim's Infest can disarm her even through spell immunity, countered only by her own Linken's.",
+      "note": "Rage blocks her whole kit outright (though a carry-Lina can partially punish around it), Open Wounds slows her hard, and Aghanim's Infest can disarm her, countered by her own Linken's.",
       "vs": "54"
     },
     {
@@ -6786,7 +6777,7 @@
         "Aghanim's Scepter",
         "Aghanim's Shard"
       ],
-      "note": "Rage grants debuff immunity and magic resistance, blunting his whole kit, his low health folds to Feast/Open Wounds, and Aghanim's Infest can disarm him even through debuff immunity.",
+      "note": "Rage grants debuff immunity and magic resistance, blunting his whole kit, his low health folds to Feast/Open Wounds, and Aghanim's Infest can disarm him.",
       "vs": "54"
     },
     {
@@ -7162,7 +7153,7 @@
     {
       "direction": "countered_by",
       "items": [],
-      "note": "Kraken Shell offers no protection against Omnislash/Swiftslash, all three of his mobility skills can dodge Ravage, Blade Fury harasses him all lane long, and Blade Dance blunts Anchor Smash's damage reduction.",
+      "note": "Kraken Shell offers no protection against Omnislash, all three of his mobility skills can dodge Ravage, Blade Fury harasses him all lane long, and Blade Dance blunts Anchor Smash's damage reduction.",
       "vs": "8"
     },
     {
@@ -8286,10 +8277,8 @@
   "35": [
     {
       "direction": "countered_by",
-      "items": [
-        "Khanda"
-      ],
-      "note": "Blink closes the gap he can't escape from, Counterspell blunts or reflects his magic damage especially since he's prone to buying Khanda, and Mana Break drains the mana his escape items need.",
+      "items": [],
+      "note": "Blink closes the gap he can't escape from, Counterspell blunts or reflects his magic damage, and Mana Break drains the mana his escape items need.",
       "vs": "1"
     },
     {
@@ -8364,7 +8353,7 @@
       "items": [
         "Aghanim's Scepter"
       ],
-      "note": "Aghanim's Shadow Step/Haunt close the gap instantly, and Spectral Dagger denies his escape.",
+      "note": "Shadow Step/Haunt close the gap instantly, and Spectral Dagger denies his escape.",
       "vs": "67"
     },
     {
@@ -9937,11 +9926,10 @@
       "direction": "countered_by",
       "items": [
         "Bloodthorn",
-        "Javelin",
         "Maelstrom",
         "Monkey King Bar"
       ],
-      "note": "Blur is useless once she's carrying Javelin-line items, only Stifling Dagger threatens through Windrun, and Focus Fire's attack speed still deals real damage despite the evasion.",
+      "note": "Blur is useless once she's carrying Maelstrom-line items, only Stifling Dagger threatens through Windrun, and Focus Fire's attack speed still deals real damage despite the evasion.",
       "vs": "21"
     },
     {
@@ -10196,7 +10184,7 @@
       "items": [
         "Manta Style"
       ],
-      "note": "A strong Phantasm illusion can burn a Refraction charge, and Manta Style dispels a silence from Aghanim's Shard Psionic Trap.",
+      "note": "A strong Phantasm illusion can burn a Refraction charge, and Manta Style dispels a silence from Psionic Trap.",
       "vs": "81"
     },
     {
@@ -10831,7 +10819,7 @@
         "Linken's Sphere",
         "Shadow Blade"
       ],
-      "note": "A pre-cast Eclipse can kill him before Charge of Darkness connects given his low attack speed, and Aghanim's Shard Moon Glaives chip him even while invisible -- though he can reflect Lucent Beam back with his own Aghanim's Shard.",
+      "note": "A pre-cast Eclipse can kill him before Charge of Darkness connects given his low attack speed -- though he can reflect Lucent Beam back with his own Aghanim's Shard.",
       "vs": "71"
     },
     {
@@ -11099,10 +11087,9 @@
     {
       "direction": "countered_by",
       "items": [
-        "Aghanim's Scepter",
         "Black King Bar"
       ],
-      "note": "Torrent's slow compounds her bad mobility, and he has several tools (Torrent, Ghostship, Aghanim's Torrent Storm) to interrupt Freezing Field.",
+      "note": "Torrent's slow compounds her bad mobility, and he has several tools (Torrent, Ghostship) to interrupt Freezing Field.",
       "vs": "23"
     },
     {
@@ -11231,10 +11218,8 @@
     },
     {
       "direction": "countered_by",
-      "items": [
-        "Aghanim's Shard"
-      ],
-      "note": "A well-timed Counterspell reflects Poison Touch back, worse with his Aghanim's Shard hex, and Mana Break punishes his high-mana-cost kit, feeding Mana Void.",
+      "items": [],
+      "note": "A well-timed Counterspell reflects Poison Touch back, and Mana Break punishes his high-mana-cost kit, feeding Mana Void.",
       "vs": "1"
     },
     {
@@ -11254,10 +11239,9 @@
     {
       "direction": "countered_by",
       "items": [
-        "Aghanim's Shard",
         "Diffusal Blade"
       ],
-      "note": "Juxtapose/Doppelganger conjure too many illusions for him to handle alone, though Aghanim's Shard Poison Touch can hex through the army to reveal the real one, and his core Diffusal Blade drains Dazzle's big mana pool.",
+      "note": "Juxtapose/Doppelganger conjure too many illusions for him to handle alone, and his core Diffusal Blade drains Dazzle's big mana pool.",
       "vs": "12"
     },
     {
@@ -11293,10 +11277,9 @@
     {
       "direction": "counters_enemy",
       "items": [
-        "Aghanim's Scepter",
-        "Aghanim's Shard"
+        "Aghanim's Scepter"
       ],
-      "note": "Poison Touch harasses both Io and its tethered target in lane, and Aghanim's upgrades let him hex or bounce damage between the pair while healing his own allies.",
+      "note": "Poison Touch harasses both Io and its tethered target in lane, and an Aghanim's Shadow Wave bounces damage between the pair while healing his own allies.",
       "vs": "91"
     },
     {
@@ -11311,11 +11294,10 @@
       "direction": "counters_enemy",
       "items": [
         "Aghanim's Scepter",
-        "Aghanim's Shard",
         "Black King Bar",
         "Manta Style"
       ],
-      "note": "Aghanim's Shard Poison Touch hexes through his illusion army and the real Terrorblade alike, Shadow Wave pierces Black King Bar to still damage him, and Shallow Grave saves an ally caught by Sunder.",
+      "note": "An Aghanim's Shadow Wave tears through his illusion army and the real Terrorblade alike, Shadow Wave pierces Black King Bar to still damage him, and Shallow Grave saves an ally caught by Sunder.",
       "vs": "109"
     },
     {
@@ -11347,10 +11329,9 @@
     {
       "direction": "countered_by",
       "items": [
-        "Aghanim's Shard",
         "Blade Mail"
       ],
-      "note": "Aghanim's Shard Poison Touch can hex, silence, disarm, slow and mute him at once, and his low damage output gives Dazzle plenty of time to Shallow Grave whoever he initiates on while Shadow Wave lands on him for free inside his own cogs.",
+      "note": "Poison Touch harasses and slows him, and his low damage output gives Dazzle plenty of time to Shallow Grave whoever he initiates on while Shadow Wave lands on him for free inside his own cogs.",
       "vs": "50"
     },
     {
@@ -11494,10 +11475,8 @@
     },
     {
       "direction": "counters_enemy",
-      "items": [
-        "Aghanim's Scepter"
-      ],
-      "note": "His squishiness and lack of mobility make him easy Hookshot prey, his high health and cheap kit make Nether Ward useless, and Battery Assault's repeated ministuns interrupt an Aghanim's Life Drain channel.",
+      "items": [],
+      "note": "His squishiness and lack of mobility make him easy Hookshot prey, his high health and cheap kit make Nether Ward useless, and Battery Assault's repeated ministuns interrupt a Life Drain channel.",
       "vs": "45"
     },
     {
@@ -11924,7 +11903,7 @@
         "Abyssal Blade",
         "Aghanim's Scepter"
       ],
-      "note": "Her poor mobility and low health make her easy Rage-chase prey, and a common Abyssal Blade, or Aghanim's Infest, cancels Freezing Field even through spell immunity.",
+      "note": "Her poor mobility and low health make her easy Rage-chase prey, and a common Abyssal Blade, or Aghanim's Infest, cancels Freezing Field.",
       "vs": "5"
     },
     {
@@ -11977,7 +11956,7 @@
         "Dust of Appearance",
         "Gem of True Sight"
       ],
-      "note": "Rage lets him freely attack and hunt Nyx down since Spiked Carapace can't stop spell-immune damage, and Aghanim's Open Wounds/Infest give him even more ways to punish Nyx.",
+      "note": "Rage lets him freely attack and hunt Nyx down since Spiked Carapace can't stop spell-immune damage, and Open Wounds and an Aghanim's Infest give him even more ways to punish Nyx.",
       "vs": "88"
     },
     {
@@ -12330,7 +12309,7 @@
     {
       "direction": "counters_enemy",
       "items": [],
-      "note": "Guardian Angel blocks Omnislash/Swiftslash entirely.",
+      "note": "Guardian Angel blocks Omnislash entirely.",
       "vs": "8"
     },
     {
@@ -12380,7 +12359,7 @@
       "items": [
         "Silver Edge"
       ],
-      "note": "Blade Fury dispels Enchant's slow and bursts her down in lane, Omnislash/Swiftslash ignore Untouchable, and Silver Edge is his common answer to it.",
+      "note": "Blade Fury dispels Enchant's slow and bursts her down in lane, Omnislash ignores Untouchable, and Silver Edge is his common answer to it.",
       "vs": "8"
     },
     {
@@ -12464,10 +12443,8 @@
     },
     {
       "direction": "counters_enemy",
-      "items": [
-        "Aghanim's Shard"
-      ],
-      "note": "Enchant on his creeps cuts both ways, but Aghanim's Shard Little Friends can turn his whole creep army against him, and Impetus bursts his allies before Hand of God saves them.",
+      "items": [],
+      "note": "Enchant on his creeps cuts both ways, but Aghanim's Scepter Little Friends can turn his whole creep army against him, and Impetus bursts his allies before Hand of God saves them.",
       "vs": "66"
     },
     {
@@ -14016,10 +13993,8 @@
     },
     {
       "direction": "countered_by",
-      "items": [
-        "Aghanim's Shard"
-      ],
-      "note": "Poison Touch, with Aghanim's hexing him outright, slows and weakens his armor on every hit, Shadow Wave heals allies while killing his creeps, and since neither he nor his creeps have burst, Shallow Grave always has time to save someone.",
+      "items": [],
+      "note": "Poison Touch slows and weakens his armor on every hit, Shadow Wave heals allies while killing his creeps, and since neither he nor his creeps have burst, Shallow Grave always has time to save someone.",
       "vs": "50"
     },
     {
@@ -14065,7 +14040,7 @@
         "Aghanim's Scepter",
         "Aghanim's Shard"
       ],
-      "note": "Rage makes his army largely helpless against Lifestealer, Feast heals off creep damage, and Aghanim's Open Wounds/Infest let him slow or infiltrate Chen's own creep to attack from within.",
+      "note": "Rage makes his army largely helpless against Lifestealer, Feast heals off creep damage, and Open Wounds and an Aghanim's Infest let him slow or infiltrate Chen's own creep to attack from within.",
       "vs": "54"
     },
     {
@@ -14216,10 +14191,9 @@
     {
       "direction": "countered_by",
       "items": [
-        "Aghanim's Scepter",
         "Manta Style"
       ],
-      "note": "Nether Blast pushes towers fast before she comes online, Nether Ward punishes her costly spells and dampens her early power, an Aghanim's Life Drain punishes any illusion she summons, and Decrepify denies Desolate entirely.",
+      "note": "Nether Blast pushes towers fast before she comes online, Nether Ward punishes her costly spells and dampens her early power, and Decrepify denies Desolate entirely.",
       "vs": "45"
     },
     {
@@ -15135,7 +15109,7 @@
     {
       "direction": "countered_by",
       "items": [],
-      "note": "Stone Gaze disables an incoming Charge outright, Aghanim's Mystic Snake and Cold Blooded offer more ways to cancel it, and her tankiness plus Mana Shield make ganking her a losing trade overall.",
+      "note": "Stone Gaze disables an incoming Charge outright, Mystic Snake and Cold Blooded offer more ways to cancel it, and her tankiness plus Mana Shield make ganking her a losing trade overall.",
       "vs": "94"
     },
     {
@@ -15147,7 +15121,7 @@
     {
       "direction": "countered_by",
       "items": [],
-      "note": "Morph can copy his kit and combine it with Waveform to turn a gank around (worse with Aghanim's illusion-Morph), and his low attack speed/no burst make him a poor matchup against a Strength-shifted Morphling.",
+      "note": "Morph can copy his kit and combine it with Waveform to turn a gank around, and his low attack speed/no burst make him a poor matchup against a Strength-shifted Morphling.",
       "vs": "10"
     },
     {
@@ -15776,7 +15750,7 @@
         "Black King Bar",
         "Manta Style"
       ],
-      "note": "Last Word/Global Silence deny the Sunder he relies on to survive, worse with the Last-Word-Mutes talent also blocking Manta/Black King Bar, Arcane Curse and an Aghanim's Last Word help clear his illusions, and Glaives of Wisdom's pure damage bypasses his high armor.",
+      "note": "Last Word/Global Silence deny the Sunder he relies on to survive, worse with the Last-Word-Mutes talent also blocking Manta/Black King Bar, Arcane Curse helps clear his illusions, and Glaives of Wisdom's pure damage bypasses his high armor.",
       "vs": "109"
     },
     {
@@ -16436,7 +16410,7 @@
       "items": [
         "Silver Edge"
       ],
-      "note": "Blade Fury dispels her slow and burns her down early, Omnislash/Swiftslash ignore Untouchable's evasion, and Silver Edge bypasses it entirely.",
+      "note": "Blade Fury dispels her slow and burns her down early, Omnislash ignores Untouchable's evasion, and Silver Edge bypasses it entirely.",
       "vs": "58"
     },
     {
@@ -16450,7 +16424,7 @@
       "items": [
         "Aghanim's Scepter"
       ],
-      "note": "Healing Ward outsustains Illuminate pressure, Blade Fury dispels Blinding Light and dodges Illuminate while still hitting towers, and his low health/armor make him easy to punish once Aghanim's Will-o-Wisp is dealt with.",
+      "note": "Healing Ward outsustains Illuminate pressure, Blade Fury dispels Blinding Light and dodges Illuminate, and his low health/armor make him easy to punish once Aghanim's Will-o-Wisp is dealt with.",
       "vs": "90"
     },
     {
@@ -16462,7 +16436,7 @@
     {
       "direction": "counters_enemy",
       "items": [],
-      "note": "Blade Fury grants immunity to everything except Vendetta, and Omnislash/Swiftslash ignore Spiked Carapace (though Vendetta can still cancel the slash).",
+      "note": "Blade Fury grants immunity to everything except Vendetta, and Omnislash ignores Spiked Carapace (though Vendetta can still cancel the slash).",
       "vs": "88"
     },
     {
@@ -17640,7 +17614,7 @@
     {
       "direction": "countered_by",
       "items": [],
-      "note": "Blade Fury and Omnislash/Swiftslash both grant immunity that Spiked Carapace can't punish, and Healing Ward sustains through his damage -- any Nyx gank on Juggernaut usually backfires.",
+      "note": "Blade Fury and Omnislash both grant immunity that Spiked Carapace can't punish, and Healing Ward sustains through his damage -- any Nyx gank on Juggernaut usually backfires.",
       "vs": "8"
     },
     {
@@ -17651,7 +17625,7 @@
         "Dust of Appearance",
         "Gem of True Sight"
       ],
-      "note": "Rage grants immunity just like Blade Fury does, Aghanim's Open Wounds/Infest slow and disarm him from within, immune to Spiked Carapace the same way, and any gank attempt tends to hurt Nyx more than Lifestealer.",
+      "note": "Rage grants immunity just like Blade Fury does, Open Wounds and an Aghanim's Infest slow and disarm him from within, immune to Spiked Carapace the same way, and any gank attempt tends to hurt Nyx more than Lifestealer.",
       "vs": "54"
     },
     {
@@ -17730,7 +17704,7 @@
     {
       "direction": "counters_enemy",
       "items": [],
-      "note": "Split Shot's passive attacks and Mystic Snake's uncontrolled damage both trigger Spiked Carapace, Mana Burn shreds Mana Shield fast, worse if she stacks intelligence, and her lack of single-target damage makes a burrowed Nyx hard to kill.",
+      "note": "Split Shot's passive attacks and Mystic Snake's uncontrolled damage both trigger Spiked Carapace, Mind Flare's mana burn shreds Mana Shield fast, worse if she stacks intelligence, and her lack of single-target damage makes a burrowed Nyx hard to kill.",
       "vs": "94"
     },
     {
@@ -17738,7 +17712,7 @@
       "items": [
         "Black King Bar"
       ],
-      "note": "His high intelligence and fragility make him easy Mana Burn and burst prey, an un-targeted Astral Imprisonment sets up a free stun either way, and Spiked Carapace punishes a Sanity's Eclipse attempt unless he's got Black King Bar first.",
+      "note": "His high intelligence and fragility make him easy Mind Flare and burst prey, an un-targeted Astral Imprisonment sets up a free stun either way, and Spiked Carapace punishes a Sanity's Eclipse attempt unless he's got Black King Bar first.",
       "vs": "76"
     },
     {
@@ -17750,19 +17724,19 @@
     {
       "direction": "counters_enemy",
       "items": [],
-      "note": "Illusory Orb reflects easily off Spiked Carapace for a stun setup, her intelligence-item build is Mana Burn bait, an ill-timed Phase Shift still leaves her open to Impale, and her low armor and agility make her a natural Vendetta target.",
+      "note": "Illusory Orb reflects easily off Spiked Carapace for a stun setup, her intelligence-item build is Mind Flare bait, an ill-timed Phase Shift still leaves her open to Impale, and her low armor and agility make her a natural Vendetta target.",
       "vs": "13"
     },
     {
       "direction": "counters_enemy",
       "items": [],
-      "note": "Nether Blast's animation makes Spiked Carapace easy to time, his huge intelligence gain is prime Mana Burn bait, and a channeling Life Drain is easy Impale bait.",
+      "note": "Nether Blast's animation makes Spiked Carapace easy to time, his huge intelligence gain is prime Mind Flare bait, and a channeling Life Drain is easy Impale bait.",
       "vs": "45"
     },
     {
       "direction": "counters_enemy",
       "items": [],
-      "note": "Last Word reflects hard off Spiked Carapace while still landing its silence, Glaives of Wisdom builds his intelligence into a bigger Mana Burn target, and he rarely builds survivability or has team cover to deny an easy Vendetta.",
+      "note": "Last Word reflects hard off Spiked Carapace while still landing its silence, Glaives of Wisdom builds his intelligence into a bigger Mind Flare target, and he rarely builds survivability or has team cover to deny an easy Vendetta.",
       "vs": "75"
     },
     {
@@ -17774,13 +17748,13 @@
     {
       "direction": "counters_enemy",
       "items": [],
-      "note": "Mana Burn removes the mana Ball Lightning needs, and Static Remnant triggers Spiked Carapace for an easy stun.",
+      "note": "Mind Flare burns away the mana Ball Lightning needs, and Static Remnant triggers Spiked Carapace for an easy stun.",
       "vs": "17"
     },
     {
       "direction": "counters_enemy",
       "items": [],
-      "note": "Heat-Seeking Missile sets up easy Spiked Carapace stuns, his mana-and-intelligence-item reliance is prime Mana Burn bait, and Nyx's stuns interrupt Rearm to leave him helpless.",
+      "note": "Heat-Seeking Missile sets up easy Spiked Carapace stuns, his mana-and-intelligence-item reliance is prime Mind Flare bait, and Nyx's stuns interrupt Rearm to leave him helpless.",
       "vs": "34"
     }
   ],
@@ -17812,7 +17786,7 @@
       "items": [
         "Aghanim's Shard"
       ],
-      "note": "An Aghanim's Poison Touch instantly destroys her whole illusion set.",
+      "note": "An Aghanim's Shadow Wave bounces through her whole illusion set.",
       "vs": "50"
     },
     {
@@ -17849,7 +17823,7 @@
         "Diffusal Blade",
         "Mjollnir"
       ],
-      "note": "Blade Fury clears illusions and can hit the real Naga if she hides among them, an Aghanim's Blade Fury with the DPS talent shreds the whole set almost instantly, and Diffusal Blade does nothing to a spell-immune Juggernaut.",
+      "note": "Blade Fury clears illusions, an Aghanim's Blade Fury also lets him attack the real Naga while spinning, and Diffusal Blade does nothing to a spell-immune Juggernaut.",
       "vs": "8"
     },
     {
@@ -17869,10 +17843,9 @@
     {
       "direction": "countered_by",
       "items": [
-        "Aghanim's Scepter",
         "Manta Style"
       ],
-      "note": "Waveform clears her illusions, Ensnare can be dispelled with a common Manta, and an Aghanim's Morph can copy her kit to make a strong illusion of Naga herself while closing the gap.",
+      "note": "Waveform clears her illusions, Ensnare can be dispelled with a common Manta, and Morph can copy her kit while closing the gap.",
       "vs": "10"
     },
     {
@@ -17887,15 +17860,13 @@
         "Aghanim's Shard",
         "Lotus Orb"
       ],
-      "note": "Reactive Armor resists her mostly-sustained damage unless she's built as a nuker, his low-cooldown AoE, worse with Aghanim's Chakram/Flamethrower, clears illusions fast, and a common Lotus Orb reflects Ensnare back at her.",
+      "note": "Reactive Armor resists her mostly-sustained damage unless she's built as a nuker, his low-cooldown AoE, worse with Chakram/Flamethrower, clears illusions fast, and a common Lotus Orb reflects Ensnare back at her.",
       "vs": "98"
     },
     {
       "direction": "countered_by",
-      "items": [
-        "Aghanim's Shard"
-      ],
-      "note": "His burst ignores her high armor, Arc Lightning bounces to clear illusions, and an Aghanim's Static Field auto-hits her whole illusion set regardless of their health.",
+      "items": [],
+      "note": "His burst ignores her high armor, and Arc Lightning bounces to clear illusions.",
       "vs": "22"
     },
     {
@@ -17915,7 +17886,7 @@
       "items": [
         "Aghanim's Scepter"
       ],
-      "note": "His AoE, especially Pulse Nova, tears through her illusions easily, and an Aghanim's Nihilism slows and exposes her and her illusions to magic damage while he moves freely.",
+      "note": "His AoE, especially Pulse Nova, tears through her illusions easily, and an Aghanim's Nihilism disarms her and her whole illusion set.",
       "vs": "52"
     },
     {
@@ -18329,11 +18300,8 @@
     },
     {
       "direction": "countered_by",
-      "items": [
-        "Aghanim's Scepter",
-        "Aghanim's Shard"
-      ],
-      "note": "Poison Touch harasses both Io and its tethered ally in lane, worse with Aghanim's hex locking down the pair, and since Io deals little damage, Dazzle always has time to Shadow Wave or Shallow Grave a save.",
+      "items": [],
+      "note": "Poison Touch harasses both Io and its tethered ally in lane, and since Io deals little damage, Dazzle always has time to Shadow Wave or Shallow Grave a save.",
       "vs": "50"
     },
     {
