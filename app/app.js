@@ -64,6 +64,18 @@ async function ensureStratzMatchupLoaded(bracket) {
     }
   }
   data.matchupMatrixStratz = stratzMatchupCache[key];
+  // synergy_matrix_stratz_<bracket>.json rides the same bracket keys and
+  // load-once-then-cache pattern; null -> scoring.js keeps the OpenDota matrix.
+  const skey = "syn:" + key;
+  if (!stratzMatchupCache[skey]) {
+    try {
+      const res = await fetch(`../data/synergy_matrix_stratz_${key}.json`);
+      stratzMatchupCache[skey] = res.ok ? await res.json() : null;
+    } catch {
+      stratzMatchupCache[skey] = null;
+    }
+  }
+  data.synergyMatrixStratz = stratzMatchupCache[skey];
 }
 
 // ---- personal profile (live, per-browser override of playerHeroStats) ----

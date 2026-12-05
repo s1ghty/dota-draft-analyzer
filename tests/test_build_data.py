@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
-from build_data import sum_matchup_totals_across_brackets  # noqa: E402
+from build_data import sum_matchup_totals_across_brackets, synergy_excess, synergy_matrices_from_totals  # noqa: E402
 
 # --- regression test: numeric, not lexicographic, hero-ID comparison.
 # Found live 2026-11: Drow Ranger(6) vs Pudge(14) had ~200k-350k real games
@@ -79,5 +79,24 @@ assert min(_patch_week_timestamps({"date": thu_release}, now=now)) == thu_releas
 # a patch newer than the last bucket start: fall back to the current bucket rather than an empty window
 fresh = _patch_week_timestamps({"date": utc(2026, 11, 7)}, now=now)
 assert fresh == [utc(2026, 11, 5)], "no bucket has started since release -> current bucket only (with a warning)"
+
+# --- STRATZ synergy: additive null model + shrinkage + direction averaging.
+# Two strong heroes (55% each) winning exactly the additive expectation (60%)
+# together have zero synergy, however many games.
+assert abs(synergy_excess(600, 1000, 0.55, 0.55)) < 1e-9, "additive expectation -> 0 excess"
+assert abs(synergy_excess(650, 1000, 0.55, 0.55, k=1000) - 0.025) < 1e-12, "excess (0.05) shrinks by n / (n + k) = 0.5"
+# numeric ids "6" < "14" (string order would flip them); the two directions are
+# the same matches seen from each hero's query, so averaged, not summed.
+directed = {"b1": {
+    "6": {"14": {"games": 1000, "wins": 520}},
+    "14": {"6": {"games": 1000, "wins": 520}},
+}}
+m = synergy_matrices_from_totals(directed)
+assert set(m) == {"b1", "all"}
+cell = m["b1"]["6"]["14"]
+assert cell == m["b1"]["14"]["6"] and cell["games"] == 1000, "symmetric; games averaged, not doubled"
+# each hero's strength comes from its own list (here 0.52), so expected together
+# = 0.52 + 0.52 - 0.5 = 0.54; observed 0.52 -> excess -0.02, shrunk by 1000/3000
+assert abs(cell["winrate"] - (0.5 - 0.02 * 1000 / 3000)) < 1e-4, cell
 
 print("all build_data tests passed")

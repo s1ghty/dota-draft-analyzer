@@ -378,8 +378,8 @@ function computeSpreadScale(values, fallbackScale) {
 // per rankCandidates() pass from the distributions actually in play.
 // Anything missing falls back to the original fixed behavior, so direct
 // callers (tests, one-off scripts) that don't pass scales keep old results.
-// Synergy deliberately stays on the original fixed *2 -- see the note in
-// rankCandidates().
+// scales.synergy is only set for the STRATZ synergy source -- see
+// rankCandidates(); otherwise synergy stays on the original fixed *2.
 function finalScore(parts, weights, scales) {
   const w = weights.final_score;
   const s = scales || {};
@@ -390,7 +390,8 @@ function finalScore(parts, weights, scales) {
   // counter/penalty may carry their own per-draft scale (interaction-only
   // mode, see rankCandidates); otherwise they share the matrix-wide one.
   const counterNorm = clamp(parts.counterScore * (s.counter || matchupScale));
-  const synergyNorm = normalizeFromNeutral(parts.synergyScore, 0.5);
+  // s.synergy = per-draft scale (STRATZ synergy source); absent -> original fixed *2
+  const synergyNorm = s.synergy ? clamp((parts.synergyScore - 0.5) * s.synergy) : normalizeFromNeutral(parts.synergyScore, 0.5);
   const roleFitNorm = clamp((parts.roleFit - rf.center) * rf.scale);
   const baselineNorm = clamp((parts.heroBaseline - 0.5) * baselineScale);
   const counteredByNorm = clamp(parts.counteredByEnemy * (s.penalty || matchupScale));
@@ -531,13 +532,18 @@ function rankCandidates(ctx, data) {
   // same scale.
   const matchupScale = computeMatchupDeltaScale(counterMatrix);
 
-  const effectiveData = { ...data, matchupMatrix: counterMatrix };
+  // synergy_source "stratz" (+ its bracket file loaded) -> STRATZ with-teammate
+  // excess win rates (0.5 = neutral, same shape as the OpenDota matrix); any
+  // other value, or a missing file, keeps the old OpenDota matrix.
+  const useStratzSynergy = data.weights.synergy_source === "stratz" && !!data.synergyMatrixStratz;
+  const synergyMatrix = useStratzSynergy ? data.synergyMatrixStratz : data.synergyMatrix;
+  const effectiveData = { ...data, matchupMatrix: counterMatrix, synergyMatrix };
 
   const threatCtx = {
     ...ctx,
     heroBaseline: data.heroBaseline,
     heroBaselineBrackets: data.heroBaselineBrackets,
-    synergyMatrix: data.synergyMatrix,
+    synergyMatrix,
     matchupMatrix: effectiveMatchup,
   };
   const threat = computeThreatWeights(threatCtx, heroThreatProfiles, data.weights);
@@ -547,12 +553,10 @@ function rankCandidates(ctx, data) {
   // the active bracket's per-hero win rates. roleFit: spread across every
   // hero that clears the pickrate floor at this role (draft-independent, so
   // picking/banning someone doesn't shift everyone else's scale).
-  // Synergy is deliberately NOT rescaled yet: the synergy matrix is still
-  // OpenDota's, median ~3 games/pair shrunk toward 0.5, so its measured
-  // spread is mostly noise -- fitting 1/(2*std) to it would amplify that
-  // noise up to the full 0.25 weight. It stays on the fixed *2 (near-zero
-  // influence) until the matrix is replaced with STRATZ's real with-teammate
-  // data; revisit the scale then.
+  // Synergy is only rescaled for the STRATZ source (see scales.synergy below):
+  // the old OpenDota matrix is ~3 games/pair shrunk toward 0.5, so its spread
+  // is mostly noise and fitting 1/(2*std) to it would amplify that noise up
+  // to the full 0.25 weight -- it stays on the fixed *2.
   const baselineScale = computeSpreadScale(
     allHeroIds.map((hid) => getHeroBaseline(data.heroBaseline, data.heroBaselineBrackets, hid, ctx.bracket)),
     2.0
@@ -587,6 +591,16 @@ function rankCandidates(ctx, data) {
       pool.map((hid) => avgMatchupAgainst(counterMatrix, ctx.enemyTeamIds, hid)),
       matchupScale
     ).scale;
+  }
+
+  // STRATZ synergy: a candidate's synergy is the mean over current allies, so
+  // its spread shrinks as the team fills (same effect as interaction-only
+  // counter above) -- fit to the current pool's own std per draft.
+  if (useStratzSynergy && ctx.yourTeamIds.length > 0) {
+    const pool = allHeroIds.filter(
+      (hid) => !excluded.has(hid) && roleFit(hid, ctx.role, data.heroRoleStats, data.weights.role_fit_pickrate_floor, ctx.bracket) !== null
+    );
+    scales.synergy = computeSpreadScale(pool.map((hid) => synergyScore(hid, ctx.yourTeamIds, synergyMatrix)), 2.0).scale;
   }
 
   const scored = [];

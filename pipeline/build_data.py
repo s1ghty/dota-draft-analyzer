@@ -430,10 +430,12 @@ def _patch_week_timestamps(patch, now=None):
     return weeks
 
 
-def _fetch_stratz_matchup_week(headers, hero_ids, bracket_enum, week_ts, retries=5):
+def _fetch_stratz_matchup_week(headers, hero_ids, bracket_enum, week_ts, retries=5, relation="vs"):
+    # relation: "vs" = the opponents list, "with" = the teammates list; both
+    # come from the same matchUp call and have the same per-entry shape.
     fields = "\n".join(
         f"  h{hid}: matchUp(heroId: {hid}, week: {week_ts}, bracketBasicIds: [{bracket_enum}], take: 200) "
-        f"{{ vs {{ heroId2 matchCount winCount }} }}"
+        f"{{ {relation} {{ heroId2 matchCount winCount }} }}"
         for hid in hero_ids
     )
     query = "query {\n  heroStats {\n" + fields + "\n  }\n}"
@@ -545,6 +547,129 @@ def build_matchup_matrix_stratz(api_key, hero_ids):
 
     print(f"  STRATZ matchup pull done: {request_count} requests, {time.time()-t0:.0f}s total")
     return matrices
+
+
+# ---- synergy_matrix_stratz_<bracket>.json (STRATZ matchUp `with` list) ----
+#
+# Same epoch-week window and per-bracket structure as the matchup pull (see
+# the week-bucket note above). STRATZ's `with` list is real teammate data
+# (median hundreds-to-thousands of games per pair per bracket vs the OpenDota
+# synergy matrix's ~3), BUT the win rate in it is RAW: winsAverage ==
+# winCount / matchCount exactly, and winRateHeroId1/2 are just each hero's own
+# overall win rate. Its `synergy` field is an opaque STRATZ score, not a win
+# rate -- not used. So a strong hero looks like a good partner for everyone
+# simply for being strong; synergy_excess() below removes that.
+# Empirical-Bayes estimate (2026-11, 7.41f window): observed variance of the
+# adjusted excess across pairs minus the sampling-noise variance gives the real
+# synergy spread (~1.1 pts); K = 0.25 / that variance = ~1.6k-2.8k games for the
+# crusader/legend/divine/all pulls (herald is noise-dominated, K ~12k, so it just
+# gets the same K and stays noisier). Far above the matchup K (30) because a
+# pair's true synergy is small next to its sampling noise at these game counts.
+SYNERGY_STRATZ_SHRINKAGE_K = 2000
+
+
+def pull_stratz_relation_totals(api_key, hero_ids, relation, keep_both_directions=False):
+    """Raw per-bracket pair totals summed across the patch window.
+    Returns {bracket: {a: {b: {"games", "wins"}}}} where wins are a's wins in
+    games where a and b were `relation` (vs: opposed, with: teammates).
+    keep_both_directions=False keeps each pair once, from the lower heroId's
+    own query (the two directions are separate samples that don't match
+    exactly -- see build_matchup_matrix_stratz); True keeps both, for checking
+    how far apart they are."""
+    hero_ids = sorted(int(h) for h in hero_ids)  # int, not str -- see the note in build_matchup_matrix_stratz
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    patch = get_latest_stratz_patch(headers)
+    weeks = _patch_week_timestamps(patch)
+    print(f"  STRATZ {relation} pull: {len(weeks)} week buckets (patch {patch['name']}) x "
+          f"{len(MATCHUP_STRATZ_BRACKETS)} brackets x {-(-len(hero_ids) // MATCHUP_STRATZ_BATCH)} hero-batches")
+    totals = {bk: {} for bk in MATCHUP_STRATZ_BRACKETS}
+    n_req, t0 = 0, time.time()
+    for bracket_key, bracket_enum in MATCHUP_STRATZ_BRACKETS.items():
+        for week_ts in weeks:
+            for i in range(0, len(hero_ids), MATCHUP_STRATZ_BATCH):
+                batch = hero_ids[i:i + MATCHUP_STRATZ_BATCH]
+                result = _fetch_stratz_matchup_week(headers, batch, bracket_enum, week_ts, relation=relation)
+                n_req += 1
+                for a in batch:
+                    entries = result.get(f"h{a}")
+                    if not entries or not entries[0]:
+                        continue
+                    for e in entries[0][relation]:
+                        b = e["heroId2"]
+                        if a == b or (a > b and not keep_both_directions):
+                            continue
+                        cell = totals[bracket_key].setdefault(str(a), {}).setdefault(str(b), {"games": 0, "wins": 0})
+                        cell["games"] += e["matchCount"]
+                        cell["wins"] += e["winCount"]
+            print(f"  {bracket_key}: week {week_ts} done ({n_req} requests, {time.time()-t0:.0f}s)", end="\r")
+        print(f"  {bracket_key}: all weeks done" + " " * 30)
+    return totals
+
+
+def hero_strength_from_pairs(directed_totals):
+    """Each hero's overall win rate, derived from its own pair list: every
+    game of hero A appears once per teammate (or opponent) in A's list, with
+    the same result each time, so sum(wins) / sum(games) over the list is A's
+    exact win rate in that sample. Same population/window as the pair data
+    itself -- no external baseline to be out of step with. Needs both
+    directions (each hero's own list), i.e. keep_both_directions=True."""
+    strength = {}
+    for a, row in directed_totals.items():
+        g = sum(c["games"] for c in row.values())
+        strength[a] = sum(c["wins"] for c in row.values()) / g if g else 0.5
+    return strength
+
+
+def synergy_excess(wins, games, strength_a, strength_b, k=SYNERGY_STRATZ_SHRINKAGE_K):
+    """Win rate of two heroes together beyond what their individual strength
+    predicts, shrunk toward 0 by sample size. Expected together win rate is
+    ADDITIVE in each hero's edge over 50%: 0.5 + (wr_a - 0.5) + (wr_b - 0.5).
+    (An average of the two baselines would only credit half of each hero's
+    edge, leaving the other half to show up as fake synergy for strong heroes
+    -- measured, see git log.)"""
+    if games <= 0:
+        return 0.0
+    expected = strength_a + strength_b - 0.5
+    return (wins / games - expected) * games / (games + k)
+
+
+def synergy_matrices_from_totals(directed_by_bracket):
+    """{bracket: directed totals} -> {bracket_key: matrix} (+ "all", summed across
+    brackets), matrix shaped like matchup_matrix.json: {a: {b: {winrate, games}}}
+    with winrate = 0.5 + synergy_excess (neutral = 0.5, so scoring.js can treat
+    it like the old synergy matrix). Each pair's two directions are the same
+    matches seen from either hero's query, so they're averaged, not summed."""
+    all_data = {}
+    for bracket_data in directed_by_bracket.values():
+        for a, row in bracket_data.items():
+            for b, c in row.items():
+                dst = all_data.setdefault(a, {}).setdefault(b, {"games": 0, "wins": 0})
+                dst["games"] += c["games"]
+                dst["wins"] += c["wins"]
+    sources = {**directed_by_bracket, "all": all_data}
+    matrices = {}
+    for key, directed in sources.items():
+        strength = hero_strength_from_pairs(directed)
+        matrix = {}
+        for a, row in directed.items():
+            for b, c in row.items():
+                if int(a) >= int(b) or a not in directed.get(b, {}):
+                    continue
+                other = directed[b][a]
+                games = (c["games"] + other["games"]) / 2
+                wins = (c["wins"] + other["wins"]) / 2
+                d = round(0.5 + synergy_excess(wins, games, strength[a], strength[b]), 4)
+                cell = {"winrate": d, "games": round(games)}
+                matrix.setdefault(a, {})[b] = cell
+                matrix.setdefault(b, {})[a] = cell
+        matrices[key] = matrix
+    return matrices
+
+
+def build_synergy_matrix_stratz(api_key, hero_ids):
+    """Returns {bracket_key: matrix} -- see synergy_matrices_from_totals."""
+    return synergy_matrices_from_totals(
+        pull_stratz_relation_totals(api_key, hero_ids, "with", keep_both_directions=True))
 
 
 # ---- synergy_matrix.json (OpenDota Explorer SQL) ----
@@ -825,6 +950,8 @@ def main():
     parser.add_argument("--skip-matchups", action="store_true")
     parser.add_argument("--skip-matchups-stratz", action="store_true",
                          help="skip the ~10-12 min STRATZ matchup pull (792 requests, scales with patch age)")
+    parser.add_argument("--skip-synergy-stratz", action="store_true",
+                         help="skip the ~3 min STRATZ synergy ('with') pull")
     parser.add_argument("--skip-builds", action="store_true")
     args = parser.parse_args()
 
@@ -885,6 +1012,16 @@ def main():
                     print(f"  matchup_matrix_stratz FAILED ({e}) -- leaving existing files as-is")
             else:
                 print("skipping matchup_matrix_stratz")
+
+            if not args.skip_synergy_stratz:
+                print("STRATZ: synergy_matrix_stratz_<bracket>")
+                try:
+                    for bracket_key, matrix in build_synergy_matrix_stratz(api_key, sorted(heroes, key=int)).items():
+                        save(f"synergy_matrix_stratz_{bracket_key}.json", matrix)
+                except (urllib.error.URLError, RuntimeError) as e:
+                    print(f"  synergy_matrix_stratz FAILED ({e}) -- leaving existing files as-is")
+            else:
+                print("skipping synergy_matrix_stratz")
     else:
         print("skipping hero_role_stats and matchup_matrix_stratz")
 

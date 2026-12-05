@@ -429,6 +429,25 @@ assert.strictEqual(onRank.candidates[0].heroId, "Specific", "interaction-only: S
 assert.ok(onRank.scales.counter > 0 && Number.isFinite(onRank.scales.counter), "per-draft counter scale is finite and positive");
 assert.strictEqual(offRank.scales.counter, undefined, "switch off -> no per-draft counter scale, the matrix-wide one is used as before");
 
+// --- synergy_source: "stratz" uses data.synergyMatrixStratz (and fits a per-draft
+// scale); anything else, or a missing file, keeps the OpenDota matrix on fixed *2.
+const synData = {
+  heroes: { A: { tags: [] }, B: { tags: [] }, C: { tags: [] }, T: { tags: [] } },
+  matchupMatrix: {}, heroBaseline: { A: 0.5, B: 0.5, C: 0.5, T: 0.5 },
+  heroRoleStats: { A: { "1": { winrate: 0.5, pickrate: 0.1 } }, B: { "1": { winrate: 0.5, pickrate: 0.1 } }, C: { "1": { winrate: 0.5, pickrate: 0.1 } } },
+  synergyMatrix: { A: { T: 0.5 }, B: { T: 0.5 }, C: { T: 0.5 } },
+  // lookups are candidate -> teammate, so the matrix is symmetric like the real files
+  synergyMatrixStratz: { A: { T: { winrate: 0.505, games: 9000 } }, B: { T: { winrate: 0.495, games: 9000 } }, C: { T: { winrate: 0.5, games: 9000 } } },
+};
+const synCtx = { role: "1", yourTeamIds: ["T"], enemyTeamIds: [], bannedIds: [], pickOrderIndexByHero: {} };
+const synOn = Scoring.rankCandidates(synCtx, { ...synData, weights: { ...weights, synergy_source: "stratz" } });
+const synOff = Scoring.rankCandidates(synCtx, { ...synData, weights: { ...weights, synergy_source: "opendota" } });
+assert.strictEqual(synOn.candidates[0].heroId, "A", "stratz synergy: A (+0.5pt with T) ranks first");
+assert.ok(synOn.scales.synergy > 2, "per-draft synergy scale amplifies a tiny real spread beyond the fixed *2");
+assert.strictEqual(synOff.scales.synergy, undefined, "other sources keep the fixed *2");
+const synMissing = Scoring.rankCandidates(synCtx, { ...synData, synergyMatrixStratz: null, weights: { ...weights, synergy_source: "stratz" } });
+assert.strictEqual(synMissing.scales.synergy, undefined, "missing stratz file falls back to the OpenDota matrix");
+
 // --- kit_counter_bonus must still only nudge, not override, a confidently
 // negative real signal -- re-verified against the full curated
 // hero_specific_counters.json set under the new STRATZ-calibrated scale
